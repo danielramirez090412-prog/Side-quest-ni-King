@@ -204,6 +204,40 @@
     #quest-gate button{width:100%;padding:13px;border:0;border-radius:999px;background:#d7ad62;color:#24352f;font-weight:800}
     #gate-error{min-height:24px;color:#ffd1d1;font-size:.9rem}
     body.gated{overflow:hidden}
+ 
+    /* Frosted liquid-glass surfaces */
+    .progress-wrap,.level-card,.game-panel,.letter-card,.horimiya-box,details {
+      background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.38));
+      border:1px solid rgba(255,255,255,.68);
+      box-shadow:0 18px 45px rgba(22,49,42,.12),inset 0 1px 0 rgba(255,255,255,.8);
+      backdrop-filter:blur(18px) saturate(150%);
+      -webkit-backdrop-filter:blur(18px) saturate(150%);
+    }
+    .level-card {border-radius:26px;}
+    .level-card.available:hover,.letter-card:hover {transform:translateY(-4px);box-shadow:0 22px 48px rgba(22,49,42,.17),inset 0 1px 0 rgba(255,255,255,.9);}
+    .game-stage {background:rgba(239,245,239,.58);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(12px);}
+    .star-tile,.memory-card,.answer-btn {background:rgba(255,255,255,.72);border-color:rgba(255,255,255,.9);backdrop-filter:blur(10px);}
+    .btn-primary,.btn-dark,.btn-light,.btn-ghost,.top-link {box-shadow:0 8px 24px rgba(12,39,31,.13);}
+    .horimiya-gallery {max-width:1000px;margin:34px auto 0;}
+    .horimiya-gallery-head {text-align:center;margin-bottom:18px;}
+    .horimiya-gallery-head h3 {font:500 2rem var(--serif);color:var(--pine);margin:0 0 6px;}
+    .horimiya-gallery-head p {color:var(--muted);margin:0;}
+    .character-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+    .character-card {overflow:hidden;border-radius:22px;padding:10px;text-align:center;background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.36));border:1px solid rgba(255,255,255,.8);box-shadow:0 14px 35px rgba(46,37,63,.12);backdrop-filter:blur(16px);transition:transform .22s,box-shadow .22s;}
+    .character-card:hover {transform:translateY(-5px) rotate(-.4deg);box-shadow:0 20px 42px rgba(46,37,63,.18);}
+    .character-art {height:145px;border-radius:16px;display:grid;place-items:center;font-size:4rem;position:relative;overflow:hidden;}
+    .character-art:after {content:"✦  ♡  ✧";position:absolute;bottom:8px;right:10px;font-size:.8rem;color:rgba(90,70,105,.55);}
+    .character-card h4 {margin:10px 0 2px;color:#594766;font:500 1.12rem var(--serif);}
+    .character-card p {margin:0;color:#7b6e83;font-size:.76rem;}
+    .character-card:nth-child(1) .character-art{background:linear-gradient(145deg,#f8d9df,#fff1e8);}
+    .character-card:nth-child(2) .character-art{background:linear-gradient(145deg,#d9e1f5,#f1e7fa);}
+    .character-card:nth-child(3) .character-art{background:linear-gradient(145deg,#f7e6b9,#fff5df);}
+    .character-card:nth-child(4) .character-art{background:linear-gradient(145deg,#d9eadc,#f1f8ed);}
+    .character-card:nth-child(5) .character-art{background:linear-gradient(145deg,#f4d6e9,#fff0f7);}
+    .character-card:nth-child(6) .character-art{background:linear-gradient(145deg,#d9e9ef,#f0f8fb);}
+    .character-card:nth-child(7) .character-art{background:linear-gradient(145deg,#e7ddf4,#f8f0ff);}
+    .character-card:nth-child(8) .character-art{background:linear-gradient(145deg,#f4dfd1,#fff3e9);}
+    @media(max-width:760px){.character-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.character-art{height:125px;}}
   </style>
 </head>
 <body class="gated">
@@ -277,8 +311,21 @@
 
       <div class="horimiya-box">
         <div class="horimiya-emoji">🌸</div>
-        <div><h3>A little Horimiya corner</h3><p>For the Hori &amp; Miyamura fans: the best connections are often built from the small everyday moments. Your third level has a tiny anime-inspired quiz — good luck!</p><button class="hidden-easter" id="easter-egg" type="button">Psst... there's a tiny secret here</button></div>
+        <div><h3>A little Horimiya corner</h3><p>A little winter visit from the Horimiya gang! Meet some familiar faces in this cute mini-gallery.</p><button class="hidden-easter" id="easter-egg" type="button">Psst... there's a tiny secret here</button></div>
       </div>
+      <section class="horimiya-gallery" aria-label="Horimiya character gallery">
+        <div class="horimiya-gallery-head"><h3>♡ The Horimiya friends ♡</h3><p>A tiny pastel corner for the whole gang.</p></div>
+        <div class="character-grid">
+          <article class="character-card"><div class="character-art">🎀</div><h4>Kyoko Hori</h4><p>Bright, caring &amp; determined</p></article>
+          <article class="character-card"><div class="character-art">🖤</div><h4>Izumi Miyamura</h4><p>Quiet, kind &amp; thoughtful</p></article>
+          <article class="character-card"><div class="character-art">🌻</div><h4>Yuki Yoshikawa</h4><p>Cheerful &amp; friendly</p></article>
+          <article class="character-card"><div class="character-art">🍀</div><h4>Tooru Ishikawa</h4><p>Honest &amp; dependable</p></article>
+          <article class="character-card"><div class="character-art">🍓</div><h4>Remi Ayasaki</h4><p>Sweet &amp; playful</p></article>
+          <article class="character-card"><div class="character-art">📘</div><h4>Kakeru Sengoku</h4><p> studious &amp; sincere</p></article>
+          <article class="character-card"><div class="character-art">🌷</div><h4>Sakura Kouno</h4><p>Gentle &amp; hardworking</p></article>
+          <article class="character-card"><div class="character-art">☀️</div><h4>Shuu Iura</h4><p>Energetic &amp; funny</p></article>
+        </div>
+      </section>
     </section>
 
     <div class="photo-break">
