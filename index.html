@@ -195,10 +195,30 @@
       .horimiya-box { align-items: flex-start; padding: 18px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  
+    #quest-gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#0b241f,#285348);color:#fff}
+    #quest-gate .gate-card{width:min(100%,420px);padding:30px;border:1px solid rgba(255,255,255,.22);border-radius:24px;background:rgba(255,255,255,.10);backdrop-filter:blur(12px);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+    #quest-gate h2{color:#fff;font:500 2.1rem Georgia,serif;margin:10px 0}
+    #quest-gate p{color:#f3eadc}
+    #quest-gate input{width:100%;padding:14px;border:1px solid rgba(255,255,255,.35);border-radius:12px;background:#fff;color:#24352f;margin:12px 0}
+    #quest-gate button{width:100%;padding:13px;border:0;border-radius:999px;background:#d7ad62;color:#24352f;font-weight:800}
+    #gate-error{min-height:24px;color:#ffd1d1;font-size:.9rem}
+    body.gated{overflow:hidden}
   </style>
 </head>
-<body>
-  <script id="site-config">window.SITE_CONFIG = {"recipient":"KAITLIN🤗💝","sender":"King 👑","letters":["\nHello po my dear Kaitlin 🤗. MERRY CHRISTMAS!! I know this is our first Christmas together, I know right it's very crazy! And I hope we get to do this again every year. This might be just be the best Christmas I've ever had, and I'm very thankful about it. I wouldn't be this happy without you my baby, I love you very mouchhh\n\n— Daniel the great👑👑","Yeah, yeah, I made the website with some AI ok! (Please don't bash) I accidentally had this idea like a day before Christmas soooo....yeah. Hanep ang ang saya-saya ko talaga so much dahil I finally get to spend Christmas with my one and only Kaitlin! This is so exciting, I hope you're excited as well!!!\n\n— Kingzeyyy","Kaitlin you're a very wonderful person, and I hope you know that! And you will always be wonderful in my eyes, you're like the center of my whole Galaxy. \nI really wish that we can have very very wonderful 2027 with full of wonderful adventures, experience and events! I'm very excited for this year, and I know you are too! So let's make this year the best year we've ever spent together\n\n— No.1 Danny!"]};</script>
+<body class="gated">
+  <div id="quest-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <form class="gate-card" id="gate-form">
+      <div style="font-size:2rem">✧ ❄︎ ✧</div>
+      <div class="eyebrow">A little surprise awaits</div>
+      <h2 id="gate-title">This quest is just for you</h2>
+      <p>Enter the secret password to open your Christmas surprise.</p>
+      <input id="gate-password" type="password" autocomplete="current-password" placeholder="Enter password" required maxlength="128" />
+      <button type="submit" id="gate-submit">Unlock my quest ♡</button>
+      <div id="gate-error" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+  <script id="site-config">window.SITE_CONFIG = {"recipient":"KAITLIN🤗💝","sender":"King 👑","letters":["","",""]};</script>
 
   <header class="hero" id="top">
     <div class="topbar">
@@ -249,17 +269,9 @@
       <div class="unlock-area" id="letters">
         <h3 class="unlock-title">Letters under the tree</h3>
         <div class="letters" id="letter-list">
-          <article class="letter-card locked" id="letter-card-1"><div class="letter-top"><h4>Letter No. 1 — A little hello</h4><span class="letter-lock" id="letter-lock-1">🔒 Win Level 01</span></div><div class="letter-body" id="letter-body-1" style="display: none;">
-Hello po my dear Kaitlin 🤗. MERRY CHRISTMAS!! I know this is our first Christmas together, I know right it's very crazy! And I hope we get to do this again every year. This might be just be the best Christmas I've ever had, and I'm very thankful about it. I wouldn't be this happy without you my baby, I love you very mouchhh
-
-— Daniel the great👑👑</div></article>
-          <article class="letter-card locked" id="letter-card-2"><div class="letter-top"><h4>Letter No. 2 — The little things</h4><span class="letter-lock" id="letter-lock-2">🔒 Win Level 02</span></div><div class="letter-body" id="letter-body-2" style="display: none;">Yeah, yeah, I made the website with some AI ok! (Please don't bash) I accidentally had this idea like a day before Christmas soooo....yeah. Hanep ang ang saya-saya ko talaga so much dahil I finally get to spend Christmas with my one and only Kaitlin! This is so exciting, I hope you're excited as well!!!
-
-— Kingzeyyy</div></article>
-          <article class="letter-card locked" id="letter-card-3"><div class="letter-top"><h4>Letter No. 3 — One last note</h4><span class="letter-lock" id="letter-lock-3">🔒 Win Level 03</span></div><div class="letter-body" id="letter-body-3" style="display: none;">Kaitlin you're a very wonderful person, and I hope you know that! And you will always be wonderful in my eyes, you're like the center of my whole Galaxy. 
-I really wish that we can have very very wonderful 2027 with full of wonderful adventures, experience and events! I'm very excited for this year, and I know you are too! So let's make this year the best year we've ever spent together
-
-— No.1 Danny!</div></article>
+          <article class="letter-card locked" id="letter-card-1"><div class="letter-top"><h4>Letter No. 1 — A little hello</h4><span class="letter-lock" id="letter-lock-1">🔒 Win Level 01</span></div><div class="letter-body" id="letter-body-1" style="display: none;"></div></article>
+          <article class="letter-card locked" id="letter-card-2"><div class="letter-top"><h4>Letter No. 2 — The little things</h4><span class="letter-lock" id="letter-lock-2">🔒 Win Level 02</span></div><div class="letter-body" id="letter-body-2" style="display: none;"></div></article>
+          <article class="letter-card locked" id="letter-card-3"><div class="letter-top"><h4>Letter No. 3 — One last note</h4><span class="letter-lock" id="letter-lock-3">🔒 Win Level 03</span></div><div class="letter-body" id="letter-body-3" style="display: none;"></div></article>
         </div>
       </div>
 
@@ -283,34 +295,7 @@ I really wish that we can have very very wonderful 2027 with full of wonderful a
     </section>
   </main>
 
-  <section class="creator" id="creator">
-    <div class="creator-inner">
-      <div class="section-heading" style="margin-bottom:22px">
-        <div class="eyebrow">For the person making the surprise</div>
-        <h2>Write your own letters.</h2>
-        <p>Replace the sample text with your own words. Save your changes, then download the personalized website to share it.</p>
-      </div>
-      <details open="">
-        <summary>✎ Open the letter editor</summary>
-        <p class="creator-note">These fields are for your personal message. Your letters are saved in this browser and included in the downloaded copy of the site.</p>
-        <div class="form-grid">
-          <div class="field"><label for="recipient">Her name or nickname</label><input id="recipient" maxlength="48" placeholder="e.g. My favorite person"></div>
-          <div class="field"><label for="sender">Your name / sign-off</label><input id="sender" maxlength="48" placeholder="Your name"></div>
-          <div class="field full"><label for="letter-input-1">Letter 1 — unlocked after Level 01</label><textarea id="letter-input-1" maxlength="3500" style="height: 204px;"></textarea></div>
-          <div class="field full"><label for="letter-input-2">Letter 2 — unlocked after Level 02</label><textarea id="letter-input-2" maxlength="3500"></textarea></div>
-          <div class="field full"><label for="letter-input-3">Letter 3 — unlocked after Level 03</label><textarea id="letter-input-3" maxlength="3500" style="height: 100px;"></textarea></div>
-        </div>
-        <div class="creator-actions">
-          <button class="btn btn-dark" id="save-settings" type="button">Save my letters</button>
-          <button class="btn btn-primary" id="download-site" type="button">Download personalized website</button>
-          <button class="btn btn-light" id="reset-settings" type="button">Restore sample letters</button>
-        </div>
-        <div class="creator-status" id="creator-status" aria-live="polite">Saved in this browser. Download the personalized site when you are ready to share it.</div>
-      </details>
-    </div>
-  </section>
-
-  <footer>
+<footer>
     <div class="footer-heart">♡</div>
     A little Christmas quest, made with care. <span id="footer-signoff">— from King 👑</span>
     <span class="credit">Real Christmas photos by <a href="https://unsplash.com/photos/a-decorated-christmas-tree-in-a-cozy-room-VM4q08B5Uwo" target="_blank" rel="noopener">Nguyen Mazic</a> and <a href="https://unsplash.com/photos/a-close-up-of-a-christmas-tree-with-lights-V2by0StpUys" target="_blank" rel="noopener">Yuliia Huzenko</a> on Unsplash. Photos load from Unsplash, so an internet connection is needed to display them.</span>
@@ -323,6 +308,8 @@ I really wish that we can have very very wonderful 2027 with full of wonderful a
       'use strict';
       const STORAGE_KEY = 'littleChristmasQuest.v1';
       const DEFAULT_CONFIG = JSON.parse(JSON.stringify(window.SITE_CONFIG));
+      const SUPABASE_URL = 'https://zkciwosaxpklbdllumkk.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_2c41IGvm_URem_uRgW-kLw_ctNj1bya';
       let config = JSON.parse(JSON.stringify(window.SITE_CONFIG));
       let unlocked = [false, false, false];
       let currentLevel = 1;
@@ -552,7 +539,36 @@ I really wish that we can have very very wonderful 2027 with full of wonderful a
         $('creator-status').textContent = 'Sample letters restored.';
       }
 
-      loadFromBrowser(); fillInputs(); personalizeText(); updateProgress(); setLevel(1);
+      function showGateError(message) { $('gate-error').textContent = message; }
+      $('gate-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const button = $('gate-submit');
+        const password = $('gate-password').value;
+        button.disabled = true; button.textContent = 'Checking...'; showGateError('');
+        try {
+          const response = await fetch(SUPABASE_URL + '/functions/v1/unlock-quest', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY },
+            body: JSON.stringify({ password })
+          });
+          const result = await response.json();
+          if (!response.ok || !result.ok || !Array.isArray(result.letters) || result.letters.length !== 3) {
+            showGateError(result.message || 'That password did not work. Please try again.');
+            return;
+          }
+          config.letters = result.letters;
+          try { sessionStorage.setItem('questLetters', JSON.stringify(result.letters)); } catch (_) {}
+          $('quest-gate').remove(); document.body.classList.remove('gated');
+          fillInputs(); personalizeText(); updateProgress(); setLevel(1);
+        } catch (_) {
+          showGateError('Could not connect. Please check your internet and try again.');
+        } finally {
+          button.disabled = false; button.textContent = 'Unlock my quest ♡';
+        }
+      });
+      // Do not restore messages from persistent browser storage before password verification.
+      unlocked = [false, false, false];
+      personalizeText(); updateProgress(); setLevel(1);
       $('save-settings').addEventListener('click', () => { config = currentConfigFromInputs(); personalizeText(); updateProgress(); saveToBrowser(); $('creator-status').textContent = 'Saved in this browser. Download the personalized site when you are ready to share it.'; showToast('Your letters are saved. ♡'); });
       $('download-site').addEventListener('click', downloadPersonalized);
       $('reset-settings').addEventListener('click', resetSettings);
