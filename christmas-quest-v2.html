@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14372f">
+  <meta name="description" content="A little Christmas quest made with love. Play, unlock letters, and keep a little holiday memory.">
+  <title>A Little Christmas Quest ♡</title>
+  <style>
+    :root {
+      --pine: #14372f;
+      --pine-deep: #0b241f;
+      --pine-soft: #285348;
+      --cream: #fff9ef;
+      --paper: #fffdf8;
+      --berry: #a93f51;
+      --berry-dark: #7f2d3d;
+      --gold: #d7ad62;
+      --ink: #24352f;
+      --muted: #718079;
+      --line: rgba(20,55,47,.13);
+      --shadow: 0 18px 50px rgba(9,31,25,.13);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #f6f1e7;
+      font-family: var(--sans);
+      line-height: 1.55;
+    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    .hero {
+      min-height: 650px;
+      position: relative;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      padding: 28px 22px 72px;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(7,27,23,.86), rgba(7,27,23,.57) 48%, rgba(7,27,23,.24)),
+        linear-gradient(0deg, rgba(7,27,23,.45), transparent 46%),
+        url("https://images.unsplash.com/photo-1763960090985-b4ca5bcaae2a?auto=format&fit=crop&w=2200&q=85") center 48%/cover,
+        #173d34;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,.8) .8px, transparent .8px);
+      background-size: 42px 42px; opacity: .18;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    .topbar {
+      position: absolute; top: 22px; left: 0; right: 0; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between;
+      width: min(1120px, calc(100% - 44px)); margin: auto;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: .78rem; letter-spacing: .17em; text-transform: uppercase; color: rgba(255,255,255,.88); }
+    .brand-mark { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; display: grid; place-items: center; color: #f4d69e; font-size: 17px; }
+    .top-link { border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.1); color: white; border-radius: 99px; padding: 9px 15px; font-size: .82rem; backdrop-filter: blur(12px); }
+    .hero-inner { position: relative; z-index: 1; width: min(900px, 100%); margin: 62px auto 0; text-align: center; }
+    .eyebrow { color: #efd19a; letter-spacing: .22em; text-transform: uppercase; font-size: .72rem; font-weight: 700; }
+    h1 { font: 500 clamp(3rem, 8vw, 6.6rem)/.98 var(--serif); letter-spacing: -.045em; margin: 20px 0 19px; text-shadow: 0 3px 25px rgba(0,0,0,.22); }
+    .hero-copy { max-width: 600px; margin: 0 auto; color: rgba(255,255,255,.87); font-size: clamp(.98rem, 2vw, 1.13rem); }
+    .hero-actions { margin-top: 31px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { border: 0; border-radius: 99px; padding: 13px 21px; font-weight: 700; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: #efd19a; color: #26392f; box-shadow: 0 8px 22px rgba(0,0,0,.18); }
+    .btn-ghost { border: 1px solid rgba(255,255,255,.5); color: white; background: rgba(255,255,255,.1); backdrop-filter: blur(10px); }
+    .hero-note { margin-top: 28px; font-family: var(--serif); font-style: italic; color: rgba(255,255,255,.77); font-size: 1.02rem; }
+    .floating-star { position: absolute; z-index: 1; color: #f4d69e; opacity: .78; animation: twinkle 3s ease-in-out infinite; }
+    .star-a { top: 24%; left: 10%; font-size: 25px; }
+    .star-b { right: 12%; top: 31%; font-size: 18px; animation-delay: 1s; }
+    .star-c { right: 20%; bottom: 17%; font-size: 13px; animation-delay: 1.8s; }
+    @keyframes twinkle { 50% { opacity: .25; transform: scale(.82) rotate(18deg); } }
+    .ribbon { background: var(--berry); color: #fff8ef; text-align: center; padding: 12px 15px; font: italic 1.05rem var(--serif); letter-spacing: .02em; }
+    main { width: min(1120px, calc(100% - 34px)); margin: 0 auto; }
+    .section { padding: 76px 0; }
+    .section-heading { text-align: center; margin-bottom: 34px; }
+    .section-heading .eyebrow { color: var(--berry); }
+    h2 { font: 500 clamp(2.2rem, 5vw, 3.5rem)/1.05 var(--serif); color: var(--pine); margin: 12px 0; letter-spacing: -.035em; }
+    .section-heading p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+    .progress-wrap { max-width: 760px; margin: 0 auto 32px; background: rgba(255,255,255,.64); border: 1px solid var(--line); padding: 18px 20px; border-radius: 18px; box-shadow: 0 9px 28px rgba(20,55,47,.05); }
+    .progress-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: .86rem; color: var(--pine); font-weight: 700; margin-bottom: 10px; }
+    .progress-track { height: 8px; background: #e9e5da; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: inherit; background: linear-gradient(90deg, #9a384a, #d8ae68); transition: width .45s ease; }
+    .level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .level-card { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 25px; box-shadow: var(--shadow); overflow: hidden; min-height: 210px; transition: transform .25s, opacity .25s; }
+    .level-card:not(.available) { opacity: .57; filter: saturate(.65); }
+    .level-card.available:hover { transform: translateY(-4px); }
+    .level-number { color: var(--berry); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; }
+    .level-icon { font-size: 2.1rem; margin: 12px 0 5px; }
+    .level-card h3 { font: 500 1.55rem var(--serif); color: var(--pine); margin: 0 0 6px; }
+    .level-card p { color: var(--muted); font-size: .9rem; margin: 0; }
+    .level-status { display: inline-flex; margin-top: 15px; gap: 6px; align-items: center; border-radius: 99px; padding: 5px 10px; background: #f2eee5; color: #65736c; font-size: .72rem; font-weight: 800; }
+    .level-card.done .level-status { background: #e6f0e9; color: #315f4b; }
+    .game-panel { background: var(--paper); border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow); padding: clamp(22px, 5vw, 42px); max-width: 900px; margin: 0 auto; }
+    .game-head { display: flex; align-items: start; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+    .game-head h3 { font: 500 clamp(1.7rem, 4vw, 2.4rem) var(--serif); color: var(--pine); margin: 0; }
+    .game-head p { color: var(--muted); margin: 5px 0 0; font-size: .92rem; }
+    .game-tag { border: 1px solid #e6d5b9; border-radius: 99px; color: #966d32; padding: 6px 11px; font-size: .72rem; white-space: nowrap; font-weight: 800; }
+    .game-stage { background: #f8f4eb; border-radius: 18px; padding: 22px; min-height: 190px; }
+    .star-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 540px; margin: 8px auto; }
+    .star-tile { border: 1px solid #eadfc9; border-radius: 16px; min-height: 76px; background: #fffdf8; color: #bc944f; font-size: 1.8rem; box-shadow: 0 4px 0 #e9dfce; transition: transform .15s, background .2s; }
+    .star-tile:hover { transform: translateY(-2px); }
+    .star-tile.found { background: #e4eee5; color: #477356; box-shadow: 0 4px 0 #cfdfd1; cursor: default; }
+    .counter { text-align: center; color: var(--pine); font-weight: 800; margin: 14px 0 0; }
+    .game-message { min-height: 24px; text-align: center; color: var(--berry); font-weight: 700; font-size: .9rem; margin-top: 9px; }
+    .memory-grid { display: grid; grid-template-columns: repeat(3, minmax(68px, 1fr)); gap: 12px; max-width: 460px; margin: 0 auto; }
+    .memory-card { min-height: 104px; border: 1px solid #e5d9c5; border-radius: 15px; background: #fffdf8; color: var(--pine); font-size: 1.8rem; box-shadow: 0 4px 0 #e9dfce; transition: transform .2s, background .2s; }
+    .memory-card.flipped, .memory-card.matched { background: #e7efe7; border-color: #cbdccf; }
+    .memory-card.matched { opacity: .7; cursor: default; }
+    .memory-card:disabled { cursor: default; }
+    .quiz { max-width: 620px; margin: 0 auto; }
+    .quiz-progress { color: #8a775a; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
+    .quiz-question { font: 500 1.45rem/1.25 var(--serif); color: var(--pine); margin-bottom: 18px; }
+    .answers { display: grid; gap: 10px; }
+    .answer-btn { text-align: left; border: 1px solid #e4dac8; background: #fffdf8; color: var(--ink); padding: 13px 15px; border-radius: 13px; transition: border .2s, background .2s; }
+    .answer-btn:hover { border-color: var(--gold); background: #fff9ed; }
+    .answer-btn.correct { background: #e6f1e8; border-color: #a8c8ae; }
+    .answer-btn.wrong { background: #f8e9e9; border-color: #dfb6b6; }
+    .game-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .btn-dark { background: var(--pine); color: white; }
+    .btn-light { background: #eee8dc; color: var(--pine); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .unlock-area { max-width: 900px; margin: 38px auto 0; }
+    .unlock-title { text-align: center; font: 500 2rem var(--serif); color: var(--pine); margin: 0 0 18px; }
+    .letters { display: grid; gap: 14px; }
+    .letter-card { background: #fffdf8; border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; box-shadow: 0 8px 25px rgba(20,55,47,.06); }
+    .letter-card.locked { opacity: .57; }
+    .letter-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .letter-top h4 { font: 500 1.35rem var(--serif); color: var(--pine); margin: 0; }
+    .letter-lock { color: var(--muted); font-size: .78rem; font-weight: 700; }
+    .letter-body { display: none; white-space: pre-wrap; color: #46564f; line-height: 1.8; padding: 18px 0 5px; border-top: 1px solid var(--line); margin-top: 15px; }
+    .letter-card.open .letter-body { display: block; }
+    .letter-open { border: 0; background: none; color: var(--berry); font-weight: 800; padding: 7px 0; }
+    .letter-stamp { color: var(--gold); font-size: 1.2rem; }
+    .photo-break {
+      position: relative; overflow: hidden; min-height: 290px; border-radius: 26px; margin: 8px 0 24px;
+      background: linear-gradient(90deg, rgba(10,38,31,.74), rgba(10,38,31,.17)), url("https://images.unsplash.com/photo-1702396963890-932b2ef3fb3f?auto=format&fit=crop&w=1800&q=85") center 52%/cover, #264c40;
+      display: flex; align-items: center; padding: 38px; color: white;
+    }
+    .photo-break blockquote { max-width: 540px; margin: 0; font: italic 2rem/1.2 var(--serif); }
+    .photo-break small { display: block; margin-top: 14px; font: 700 .7rem var(--sans); letter-spacing: .15em; text-transform: uppercase; color: #f0d29d; }
+    .horimiya-box { background: #f0e9f3; border: 1px solid #e1d4e7; border-radius: 20px; padding: 24px; margin: 32px auto 0; max-width: 900px; display: flex; gap: 18px; align-items: center; }
+    .horimiya-emoji { font-size: 2.5rem; }
+    .horimiya-box h3 { margin: 0; color: #55405f; font: 500 1.4rem var(--serif); }
+    .horimiya-box p { margin: 5px 0 0; color: #6e5a75; font-size: .9rem; }
+    .creator { background: #eae6db; border-top: 1px solid #ddd5c5; padding: 65px 17px; }
+    .creator-inner { width: min(900px, 100%); margin: auto; }
+    details { background: #fffdf8; border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: 0 8px 26px rgba(20,55,47,.06); }
+    summary { cursor: pointer; color: var(--pine); font-weight: 800; }
+    .creator-note { color: var(--muted); font-size: .88rem; margin: 12px 0 20px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: grid; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: var(--pine); font-size: .8rem; font-weight: 800; }
+    .field input, .field textarea { width: 100%; border: 1px solid #ded8cb; background: white; border-radius: 11px; padding: 11px 12px; color: var(--ink); outline: none; }
+    .field input:focus, .field textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(215,173,98,.17); }
+    .field textarea { min-height: 135px; resize: vertical; }
+    .creator-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 17px; }
+    .creator-status { color: #4d765b; font-size: .82rem; font-weight: 700; margin-top: 10px; min-height: 20px; }
+    footer { background: var(--pine-deep); color: rgba(255,255,255,.8); text-align: center; padding: 31px 18px; font-size: .8rem; }
+    footer .footer-heart { color: #eacb8e; font-size: 1.1rem; }
+    .credit { display: block; color: rgba(255,255,255,.58); margin-top: 9px; font-size: .72rem; }
+    .toast { position: fixed; z-index: 20; bottom: 20px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--pine-deep); color: white; border-radius: 99px; padding: 12px 18px; box-shadow: var(--shadow); transition: .25s; font-size: .88rem; max-width: calc(100% - 30px); text-align: center; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .confetti { position: fixed; z-index: 30; top: -15px; width: 8px; height: 13px; border-radius: 2px; pointer-events: none; animation: fall 2.7s linear forwards; }
+    @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .1; } }
+    .hidden-easter { border: 0; background: transparent; color: #8b9a90; font-size: .72rem; margin-top: 10px; text-decoration: underline dotted; }
+    @media (max-width: 760px) {
+      .hero { min-height: 610px; background-position: 57% center; }
+      .level-grid { grid-template-columns: 1fr; }
+      .level-card { min-height: auto; }
+      .section { padding: 58px 0; }
+      .game-head { display: block; }
+      .game-tag { display: inline-flex; margin-top: 12px; }
+      .photo-break { min-height: 240px; padding: 25px; }
+      .photo-break blockquote { font-size: 1.55rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+    }
+    @media (max-width: 420px) {
+      .topbar { width: calc(100% - 28px); }
+      .brand { font-size: .65rem; letter-spacing: .1em; }
+      .top-link { padding: 8px 11px; font-size: .74rem; }
+      .star-grid { gap: 8px; }
+      .star-tile { min-height: 67px; }
+      .memory-grid { gap: 8px; }
+      .memory-card { min-height: 88px; }
+      .horimiya-box { align-items: flex-start; padding: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  
+    #quest-gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#0b241f,#285348);color:#fff}
+    #quest-gate .gate-card{width:min(100%,420px);padding:30px;border:1px solid rgba(255,255,255,.22);border-radius:24px;background:rgba(255,255,255,.10);backdrop-filter:blur(12px);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+    #quest-gate h2{color:#fff;font:500 2.1rem Georgia,serif;margin:10px 0}
+    #quest-gate p{color:#f3eadc}
+    #quest-gate input{width:100%;padding:14px;border:1px solid rgba(255,255,255,.35);border-radius:12px;background:#fff;color:#24352f;margin:12px 0}
+    #quest-gate button{width:100%;padding:13px;border:0;border-radius:999px;background:#d7ad62;color:#24352f;font-weight:800}
+    #gate-error{min-height:24px;color:#ffd1d1;font-size:.9rem}
+    body.gated{overflow:hidden}
+ 
+    /* Frosted liquid-glass surfaces */
+    .progress-wrap,.level-card,.game-panel,.letter-card,.horimiya-box,details {
+      background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.38));
+      border:1px solid rgba(255,255,255,.68);
+      box-shadow:0 18px 45px rgba(22,49,42,.12),inset 0 1px 0 rgba(255,255,255,.8);
+      backdrop-filter:blur(18px) saturate(150%);
+      -webkit-backdrop-filter:blur(18px) saturate(150%);
+    }
+    .level-card {border-radius:26px;}
+    .level-card.available:hover,.letter-card:hover {transform:translateY(-4px);box-shadow:0 22px 48px rgba(22,49,42,.17),inset 0 1px 0 rgba(255,255,255,.9);}
+    .game-stage {background:rgba(239,245,239,.58);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(12px);}
+    .star-tile,.memory-card,.answer-btn {background:rgba(255,255,255,.72);border-color:rgba(255,255,255,.9);backdrop-filter:blur(10px);}
+    .btn-primary,.btn-dark,.btn-light,.btn-ghost,.top-link {box-shadow:0 8px 24px rgba(12,39,31,.13);}
+    .horimiya-gallery {max-width:1000px;margin:34px auto 0;}
+    .horimiya-gallery-head {text-align:center;margin-bottom:18px;}
+    .horimiya-gallery-head h3 {font:500 2rem var(--serif);color:var(--pine);margin:0 0 6px;}
+    .horimiya-gallery-head p {color:var(--muted);margin:0;}
+    .character-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+    .character-card {overflow:hidden;border-radius:22px;padding:10px;text-align:center;background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.36));border:1px solid rgba(255,255,255,.8);box-shadow:0 14px 35px rgba(46,37,63,.12);backdrop-filter:blur(16px);transition:transform .22s,box-shadow .22s;}
+    .character-card:hover {transform:translateY(-5px) rotate(-.4deg);box-shadow:0 20px 42px rgba(46,37,63,.18);}
+    .character-art {height:145px;border-radius:16px;display:grid;place-items:center;font-size:4rem;position:relative;overflow:hidden;}
+    .character-art:after {content:"✦  ♡  ✧";position:absolute;bottom:8px;right:10px;font-size:.8rem;color:rgba(90,70,105,.55);}
+    .character-card h4 {margin:10px 0 2px;color:#594766;font:500 1.12rem var(--serif);}
+    .character-card p {margin:0;color:#7b6e83;font-size:.76rem;}
+    .character-card:nth-child(1) .character-art{background:linear-gradient(145deg,#f8d9df,#fff1e8);}
+    .character-card:nth-child(2) .character-art{background:linear-gradient(145deg,#d9e1f5,#f1e7fa);}
+    .character-card:nth-child(3) .character-art{background:linear-gradient(145deg,#f7e6b9,#fff5df);}
+    .character-card:nth-child(4) .character-art{background:linear-gradient(145deg,#d9eadc,#f1f8ed);}
+    .character-card:nth-child(5) .character-art{background:linear-gradient(145deg,#f4d6e9,#fff0f7);}
+    .character-card:nth-child(6) .character-art{background:linear-gradient(145deg,#d9e9ef,#f0f8fb);}
+    .character-card:nth-child(7) .character-art{background:linear-gradient(145deg,#e7ddf4,#f8f0ff);}
+    .character-card:nth-child(8) .character-art{background:linear-gradient(145deg,#f4dfd1,#fff3e9);}
+    @media(max-width:760px){.character-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.character-art{height:125px;}}
+  
+    /* Enhanced liquid-glass Christmas theme */
+    body { background: radial-gradient(ellipse at 12% 18%,rgba(213,232,255,.72),transparent 34%),radial-gradient(ellipse at 88% 35%,rgba(255,218,229,.68),transparent 32%),linear-gradient(135deg,#e9f0ed 0%,#f8edf0 48%,#e9eaf5 100%);background-attachment:fixed; }
+    .ribbon { background:linear-gradient(110deg,rgba(139,54,76,.88),rgba(170,91,112,.78));backdrop-filter:blur(18px); }
+    .section-heading p { color:#5f6e70; }
+    .progress-wrap,.level-card,.game-panel,.letter-card,.horimiya-box,details,.character-card {background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(255,255,255,.24));border:1px solid rgba(255,255,255,.82);backdrop-filter:blur(24px) saturate(175%);-webkit-backdrop-filter:blur(24px) saturate(175%);box-shadow:0 18px 55px rgba(42,57,67,.13),inset 0 1px 1px rgba(255,255,255,.95);}
+    .level-card:before,.game-panel:before,.letter-card:before,.progress-wrap:before {content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.98),transparent);pointer-events:none;}
+    .level-card,.game-panel,.letter-card,.progress-wrap {position:relative;overflow:hidden;}
+    .level-card.available:hover,.letter-card:hover,.character-card:hover {transform:translateY(-5px);box-shadow:0 24px 60px rgba(42,57,67,.19),inset 0 1px 1px white;}
+    .game-stage {background:linear-gradient(135deg,rgba(255,255,255,.56),rgba(235,242,247,.36));border:1px solid rgba(255,255,255,.88);box-shadow:inset 0 1px 0 white;backdrop-filter:blur(18px);}
+    .star-tile,.memory-card,.answer-btn,.btn-ghost,.top-link {border:1px solid rgba(255,255,255,.88);background:rgba(255,255,255,.48);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 22px rgba(47,64,77,.10),inset 0 1px 0 rgba(255,255,255,.95);}
+    .btn-primary,.btn-dark,.btn-light {border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 26px rgba(35,54,63,.16),inset 0 1px 0 rgba(255,255,255,.35);}
+    .hero {background-blend-mode:normal,normal,normal;}
+    @media(max-width:760px){body{background-attachment:scroll;}}
+
+  
+    /* WINTER DREAMSCAPE — full visual refresh */
+    :root{--pine:#182d3a;--pine-deep:#101f2d;--pine-soft:#536b7b;--berry:#9c6688;--berry-dark:#744765;--gold:#d7b979;--ink:#263746;--muted:#71808e;--cream:#f8f6fc;--paper:rgba(255,255,255,.52);--line:rgba(255,255,255,.78);--shadow:0 22px 70px rgba(38,49,75,.13);}
+    html{scroll-padding-top:24px}
+    body{color:var(--ink);background:radial-gradient(ellipse at 10% 10%,#dceafa 0,transparent 35%),radial-gradient(ellipse at 90% 26%,#f5dfee 0,transparent 32%),radial-gradient(ellipse at 45% 90%,#e5f0eb 0,transparent 40%),linear-gradient(140deg,#eef3fb,#f8f0f6 55%,#eaf3f0);background-attachment:fixed}
+    body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.34;background-image:radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 90px 120px,#fff 98%,transparent),radial-gradient(2px 2px at 160px 70px,#fff 98%,transparent);background-size:220px 180px;animation:softSnow 24s linear infinite}
+    @keyframes softSnow{to{background-position:0 360px}}
+    .hero{min-height:720px;padding-bottom:100px;background:linear-gradient(110deg,rgba(12,29,46,.78),rgba(35,38,62,.42) 58%,rgba(38,30,55,.25)),linear-gradient(0deg,rgba(12,29,46,.48),transparent 55%),url("https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=2200&q=90") center 48%/cover,#1c3144}
+    .hero:after{content:"";position:absolute;inset:auto 0 0;height:170px;background:linear-gradient(transparent,rgba(19,33,49,.28));pointer-events:none}
+    .topbar{top:24px;padding:12px 15px;border:1px solid rgba(255,255,255,.27);border-radius:22px;background:rgba(255,255,255,.11);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 35px rgba(0,0,0,.12)}
+    .brand{letter-spacing:.2em}.brand-mark{background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+    .hero-inner{margin-top:90px}
+    .hero-inner>.eyebrow{display:inline-flex;padding:9px 15px;border:1px solid rgba(255,255,255,.3);border-radius:99px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);letter-spacing:.2em}
+    h1{font-size:clamp(3.6rem,10vw,7.8rem);line-height:.9;text-shadow:0 10px 45px rgba(0,0,0,.34)}
+    .hero-copy{font-size:clamp(1rem,2vw,1.2rem);max-width:630px}
+    .btn{padding:14px 23px;transition:transform .25s,box-shadow .25s,filter .25s}
+    .btn:hover{transform:translateY(-4px);filter:brightness(1.04)}
+    .btn-primary{background:linear-gradient(135deg,#f8e7bd,#d8c4ed);color:#253449}
+    .btn-ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45)}
+    .ribbon{background:rgba(111,76,112,.78);border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35);backdrop-filter:blur(22px);padding:15px}
+    main{width:min(1160px,calc(100% - 34px))}
+    .section{padding:88px 0}
+    .section-heading .eyebrow{color:#956b91}
+    h2{color:#263b50;font-size:clamp(2.5rem,5vw,4rem)}
+    .section-heading p{font-size:1rem;color:#647589}
+    .progress-wrap,.level-card,.game-panel,.letter-card,.horimiya-box,details,.character-card{background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.3));border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);box-shadow:0 20px 60px rgba(49,62,91,.12),inset 0 1px 0 rgba(255,255,255,.95)}
+    .progress-wrap{border-radius:24px;padding:21px 24px}
+    .progress-track{height:11px;background:rgba(111,126,151,.16)}
+    .progress-fill{background:linear-gradient(90deg,#8e6da4,#d4a9c8,#d9bd82);box-shadow:0 0 18px rgba(173,133,185,.4)}
+    .level-grid{gap:20px}
+    .level-card{border-radius:28px;padding:28px;min-height:230px;transition:transform .28s,box-shadow .28s,opacity .25s}
+    .level-card.available{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(237,231,248,.47))}
+    .level-card.available:hover{transform:translateY(-8px) scale(1.015);box-shadow:0 28px 65px rgba(49,62,91,.2)}
+    .level-number{color:#966d99}
+    .level-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(218,226,246,.6));box-shadow:inset 0 1px 0 white,0 8px 22px rgba(67,74,111,.1)}
+    .level-card h3{color:#2b4056;font-size:1.65rem}
+    .level-status{background:rgba(225,231,242,.7);color:#52677e}
+    .game-panel{border-radius:34px;padding:clamp(23px,5vw,48px)}
+    .game-head h3{color:#2b4056}
+    .game-tag{background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.9);color:#86658e}
+    .game-stage{background:linear-gradient(145deg,rgba(239,244,252,.7),rgba(248,236,247,.45));border:1px solid rgba(255,255,255,.95);border-radius:25px;padding:clamp(18px,3vw,30px);box-shadow:inset 0 1px 0 white}
+    .star-tile,.memory-card,.answer-btn{border:1px solid rgba(255,255,255,.95);border-radius:19px;background:rgba(255,255,255,.68);box-shadow:0 9px 22px rgba(63,73,103,.08),inset 0 1px 0 white;transition:transform .2s,box-shadow .2s,background .2s}
+    .star-tile:hover,.memory-card:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 14px 26px rgba(63,73,103,.15)}
+    .star-tile.found,.memory-card.matched{background:linear-gradient(145deg,#e3f2e8,#e8e4f6)}
+    .answer-btn{padding:15px 17px}
+    .answer-btn:hover{background:rgba(255,255,255,.92);border-color:#c8a9d2;transform:translateX(4px)}
+    .btn-dark{background:linear-gradient(135deg,#334d65,#685477);color:#fff}
+    .btn-light{background:rgba(255,255,255,.68);color:#344a60;border:1px solid rgba(255,255,255,.9)}
+    .unlock-title{color:#30445b;font-size:2.35rem}
+    .letter-card{border-radius:25px;padding:23px 25px}
+    .letter-top h4{color:#354a60}
+    .letter-body{color:#43576a}
+    .photo-break{min-height:350px;border:1px solid rgba(255,255,255,.7);box-shadow:0 25px 65px rgba(32,47,67,.18);background:linear-gradient(90deg,rgba(20,32,53,.68),rgba(20,32,53,.08)),url("https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1800&q=85") center 52%/cover,#34475d}
+    .horimiya-box{border-radius:28px;background:linear-gradient(120deg,rgba(250,235,248,.72),rgba(228,236,252,.65));}
+    .horimiya-box h3{color:#624b70}
+    .character-card{border-radius:25px;padding:11px;transition:transform .28s,box-shadow .28s}
+    .character-art{height:160px;border-radius:19px;font-size:4.4rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+    .character-card h4{color:#514768}
+    .creator{background:linear-gradient(135deg,rgba(221,232,245,.8),rgba(245,227,241,.8));border-top:1px solid rgba(255,255,255,.9)}
+    details{border-radius:25px}
+    .field input,.field textarea{background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);border-radius:14px}
+    footer{background:linear-gradient(135deg,#182d42,#43334f);padding:45px 18px}
+    .toast{background:rgba(37,52,73,.9);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(18px);border-radius:18px}
+    #quest-gate{background:radial-gradient(ellipse at 15% 20%,rgba(171,190,230,.3),transparent 35%),radial-gradient(ellipse at 85% 80%,rgba(214,163,204,.28),transparent 35%),linear-gradient(145deg,#142a40,#433650)}
+    #quest-gate .gate-card{border-radius:32px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(30px);box-shadow:0 30px 90px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.4);padding:38px}
+    #quest-gate input{border-radius:16px;background:rgba(255,255,255,.94)}
+    #quest-gate button{background:linear-gradient(135deg,#f4e0b5,#d8b9dc);transition:transform .2s,filter .2s}
+    #quest-gate button:hover{transform:translateY(-2px);filter:brightness(1.05)}
+    .floating-star{filter:drop-shadow(0 0 12px rgba(255,240,204,.8))}
+    @media(max-width:760px){.hero{min-height:650px}.section{padding:65px 0}.level-card{min-height:0}.character-art{height:135px}.photo-break{min-height:270px}}
+    @media(max-width:420px){.hero{min-height:620px}.hero-inner{margin-top:75px}.hero-note{font-size:.9rem}.topbar{padding:9px 10px}.game-panel{border-radius:25px}.letter-card{padding:18px}}
+    @media(prefers-reduced-motion:reduce){body:before{animation:none}}
+
+  
+    /* LIGHTWEIGHT HORIMIYA ART + PERFORMANCE TUNING */
+    .horimiya-feature-art{max-width:520px;margin:0 auto 22px;padding:9px;border-radius:22px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.82);box-shadow:0 8px 22px rgba(46,37,63,.09)}
+    .horimiya-feature-art img{display:block;width:100%;height:230px;object-fit:cover;object-position:center 35%;border-radius:15px}
+    .horimiya-feature-art figcaption{text-align:center;padding:9px 4px 2px;color:#75617f;font-size:.82rem}
+    /* Keep the glass look, but avoid costly continuous blur/paint work on phones. */
+    body{background-attachment:scroll}
+    body:before{animation:none;opacity:.18}
+    .topbar,.character-card,.horimiya-box,.glass-card,.quest-card,.letter-card{backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+    .character-card{transition:transform .16s ease,box-shadow .16s ease}
+    .character-card:hover{transform:translateY(-2px)}
+    @media(max-width:760px){
+      body{background-attachment:scroll}
+      .topbar,.character-card,.horimiya-box,.glass-card,.quest-card,.letter-card{backdrop-filter:none;-webkit-backdrop-filter:none}
+      .character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .character-art{height:112px}
+      .horimiya-feature-art img{height:190px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    }
+</style>
+</head>
+<body class="gated">
+  <div id="quest-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <form class="gate-card" id="gate-form">
+      <div style="font-size:2rem">✧ ❄︎ ✧</div>
+      <div class="eyebrow">A little surprise awaits</div>
+      <h2 id="gate-title">This quest is just for you</h2>
+      <p>Enter the secret password to open your Christmas surprise.</p>
+      <input id="gate-password" type="password" autocomplete="current-password" placeholder="Enter password" required maxlength="128" />
+      <button type="submit" id="gate-submit">Unlock my quest ♡</button>
+      <div id="gate-error" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+  <script id="site-config">window.SITE_CONFIG = {"recipient":"KAITLIN🤗💝","sender":"King 👑","letters":["","",""]};</script>
+
+  <header class="hero" id="top">
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark">✧</span> THE NORTH POLE • SECRET DELIVERY</div>
+      <button class="top-link" onclick="document.getElementById('creator').scrollIntoView({behavior:'smooth'})">✎ Make it yours</button>
+    </div>
+    <span class="floating-star star-a">✦</span><span class="floating-star star-b">✧</span><span class="floating-star star-c">✦</span>
+    <div class="hero-inner">
+      <div class="eyebrow">A little winter wonderland, made just for you</div>
+      <h1 id="hero-title">A Little<br>Christmas Quest</h1>
+      <p class="hero-copy">Three cozy challenges, a sprinkle of winter magic, and three letters hidden beneath the snow. Your little holiday story starts here.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="document.getElementById('quest').scrollIntoView({behavior:'smooth'})">Start the little quest <span aria-hidden="true">→</span></button>
+        <button class="btn btn-ghost" onclick="document.getElementById('letters').scrollIntoView({behavior:'smooth'})">Peek at the letters</button>
+      </div>
+      <div class="hero-note">“The best gifts are the ones with a little thought tucked inside.”</div>
+    </div>
+  </header>
+  <div class="ribbon">❄︎ &nbsp; Made for <span id="recipient-greeting">KAITLIN🤗💝</span> &nbsp; ❄︎</div>
+
+  <main>
+    <section class="section" id="quest">
+      <div class="section-heading">
+        <div class="eyebrow">Your little adventure</div>
+        <h2>Three little missions. Three secret letters.</h2>
+        <p>Follow the winter clues, collect tiny wishes, and unlock a letter after every mission.</p>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-top"><span>Christmas quest progress</span><span id="progress-label">0 of 3 unlocked</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width: 0%;"></div></div>
+      </div>
+
+      <div class="level-grid">
+        <article class="level-card available" id="level-card-1"><div class="level-number">Level 01</div><div class="level-icon">🌟</div><h3>The Great Christmas Wish Hunt</h3><p>Search the snowy sky for five hidden wishes. Every sparkle brings you closer.</p><span class="level-status" id="level-status-1">● Ready to play</span></article>
+        <article class="level-card" id="level-card-2"><div class="level-number">Level 02</div><div class="level-icon">🎁</div><h3>The Memory Ornament Match</h3><p>Pair up the keepsakes hidden inside the wrapping paper.</p><span class="level-status" id="level-status-2">🔒 Locked</span></article>
+        <article class="level-card" id="level-card-3"><div class="level-number">Level 03</div><div class="level-icon">🌸</div><h3>The Winter Club Challenge</h3><p>Help the Horimiya friends finish their winter celebration quiz.</p><span class="level-status" id="level-status-3">🔒 Locked</span></article>
+      </div>
+
+      <div class="game-panel" style="margin-top:24px" id="game-panel">
+        <div class="game-head">
+          <div><h3 id="game-title">Mission 01 — The Great Christmas Wish Hunt</h3><p id="game-subtitle">Find five hidden wishes in the snowy sky to reveal your first letter.</p></div>
+          <span class="game-tag" id="game-tag">LEVEL 01 / 03</span>
+        </div>
+        <div class="game-stage" id="game-stage"><div class="star-grid" id="star-grid" aria-label="Golden stars to collect"><button class="star-tile" type="button" aria-label="Find a golden star">✦</button><button class="star-tile" type="button" aria-label="Find a golden star">✧</button><button class="star-tile" type="button" aria-label="Find a golden star">☆</button><button class="star-tile" type="button" aria-label="Find a golden star">✦</button><button class="star-tile" type="button" aria-label="Find a golden star">✧</button><button class="star-tile" type="button" aria-label="Find a golden star">☆</button><button class="star-tile" type="button" aria-label="Find a golden star">✦</button><button class="star-tile" type="button" aria-label="Find a golden star">✧</button></div><div class="counter" id="star-counter">Wishes found: 0 / 5</div><div class="game-message" id="game-message" aria-live="polite">Five little wishes are scattered here. Find them all!</div></div>
+        <div class="game-actions" id="game-actions"><button class="btn btn-light" id="reset-game" type="button">Start over</button></div>
+      </div>
+
+      <div class="unlock-area" id="letters">
+        <h3 class="unlock-title">Letters under the tree</h3>
+        <div class="letters" id="letter-list">
+          <article class="letter-card locked" id="letter-card-1"><div class="letter-top"><h4>Letter No. 1 — A little hello</h4><span class="letter-lock" id="letter-lock-1">🔒 Win Level 01</span></div><div class="letter-body" id="letter-body-1" style="display: none;"></div></article>
+          <article class="letter-card locked" id="letter-card-2"><div class="letter-top"><h4>Letter No. 2 — The little things</h4><span class="letter-lock" id="letter-lock-2">🔒 Win Level 02</span></div><div class="letter-body" id="letter-body-2" style="display: none;"></div></article>
+          <article class="letter-card locked" id="letter-card-3"><div class="letter-top"><h4>Letter No. 3 — One last note</h4><span class="letter-lock" id="letter-lock-3">🔒 Win Level 03</span></div><div class="letter-body" id="letter-body-3" style="display: none;"></div></article>
+        </div>
+      </div>
+
+      <div class="horimiya-box">
+        <div class="horimiya-emoji">🌸</div>
+        <div><h3>A little Horimiya corner</h3><p>A little winter visit from the Horimiya gang! Meet some familiar faces in this cute mini-gallery.</p><button class="hidden-easter" id="easter-egg" type="button">Psst... there's a tiny secret here</button></div>
+      </div>
+      <section class="horimiya-gallery" aria-label="Horimiya character gallery">
+        <div class="horimiya-gallery-head"><h3>♡ The Horimiya friends ♡</h3><p>A tiny pastel corner for the whole gang.</p></div>
+        <figure class="horimiya-feature-art">
+          <img src="https://horimiya-anime.com/assets/img/main/kv3.jpg" alt="Kyoko Hori and Izumi Miyamura from the official Horimiya key visual" loading="lazy" decoding="async" fetchpriority="low">
+          <figcaption>Kyoko Hori &amp; Izumi Miyamura · a little Horimiya moment ♡</figcaption>
+        </figure>
+        <div class="character-grid">
+          <article class="character-card"><div class="character-art">🎀</div><h4>Kyoko Hori</h4><p>Bright, caring &amp; determined</p></article>
+          <article class="character-card"><div class="character-art">🖤</div><h4>Izumi Miyamura</h4><p>Quiet, kind &amp; thoughtful</p></article>
+          <article class="character-card"><div class="character-art">🌻</div><h4>Yuki Yoshikawa</h4><p>Cheerful &amp; friendly</p></article>
+          <article class="character-card"><div class="character-art">🍀</div><h4>Tooru Ishikawa</h4><p>Honest &amp; dependable</p></article>
+          <article class="character-card"><div class="character-art">🍓</div><h4>Remi Ayasaki</h4><p>Sweet &amp; playful</p></article>
+          <article class="character-card"><div class="character-art">📘</div><h4>Kakeru Sengoku</h4><p> studious &amp; sincere</p></article>
+          <article class="character-card"><div class="character-art">🌷</div><h4>Sakura Kouno</h4><p>Gentle &amp; hardworking</p></article>
+          <article class="character-card"><div class="character-art">☀️</div><h4>Shuu Iura</h4><p>Energetic &amp; funny</p></article>
+        </div>
+      </section>
+    </section>
+
+    <div class="photo-break">
+      <blockquote>“Some of the brightest things in winter are the little moments we keep close.”<small>A note from this tiny Christmas corner</small></blockquote>
+    </div>
+
+    <section class="section" style="padding-top:45px">
+      <div class="section-heading">
+        <div class="eyebrow">A little note for later</div>
+        <h2>Keep this tiny memory.</h2>
+        <p>Once all three letters are unlocked, the quest is complete. You can always replay the games and reread the notes.</p>
+      </div>
+      <div style="text-align:center"><button class="btn btn-dark" id="replay-all" type="button">Replay the Christmas quest ↻</button></div>
+    </section>
+  </main>
+
+<footer>
+    <div class="footer-heart">♡</div>
+    A little Christmas quest, made with care. <span id="footer-signoff">— from King 👑</span>
+    <span class="credit">Real Christmas photos by <a href="https://unsplash.com/photos/a-decorated-christmas-tree-in-a-cozy-room-VM4q08B5Uwo" target="_blank" rel="noopener">Nguyen Mazic</a> and <a href="https://unsplash.com/photos/a-close-up-of-a-christmas-tree-with-lights-V2by0StpUys" target="_blank" rel="noopener">Yuliia Huzenko</a> on Unsplash. Photos load from Unsplash, so an internet connection is needed to display them.</span>
+    <span class="credit">Horimiya character artwork: official anime website. All rights belong to their respective creators.</span>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite">Your letters are saved. ♡</div>
+
+  <script>
+    (() => {
+      'use strict';
+      const STORAGE_KEY = 'littleChristmasQuest.v1';
+      const DEFAULT_CONFIG = JSON.parse(JSON.stringify(window.SITE_CONFIG));
+      const SUPABASE_URL = 'https://zkciwosaxpklbdllumkk.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_2c41IGvm_URem_uRgW-kLw_ctNj1bya';
+      let config = JSON.parse(JSON.stringify(window.SITE_CONFIG));
+      let unlocked = [false, false, false];
+      let currentLevel = 1;
+      let gameComplete = false;
+      let starsFound = 0;
+      let memoryDeck = [];
+      let firstCard = null;
+      let lockBoard = false;
+      let matchedPairs = 0;
+      let quizIndex = 0;
+      let quizCorrect = 0;
+      let toastTimer;
+      const $ = (id) => document.getElementById(id);
+      const setText = (id, value) => { $(id).textContent = value; };
+
+      const quizQuestions = [
+        { q: 'Which two characters are the central pair in Horimiya?', a: ['Hori and Miyamura', 'Sengoku and Remi', 'Ishikawa and Yuki'], correct: 0, explain: 'Yes! Kyouko Hori and Izumi Miyamura are the heart of the story.' },
+        { q: 'What does Miyamura discover about Hori outside the classroom?', a: ['She is secretly a famous singer', 'She has a very different home-life side', 'She is a professional gamer'], correct: 1, explain: 'Correct! The two learn about sides of each other their classmates rarely see.' },
+        { q: 'What is Hori’s younger brother’s name?', a: ['Tooru', 'Shuu', 'Souta'], correct: 2, explain: 'That’s right — her little brother is Souta (often written Sota).' }
+      ];
+
+      function showToast(message) {
+        const toast = $('toast'); toast.textContent = message; toast.classList.add('show');
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+      function confetti() {
+        const symbols = ['✦', '❄', '✧', '•'];
+        const colors = ['#d9b66f', '#b84c5b', '#e7f0e7', '#fff5df'];
+        for (let i = 0; i < 32; i++) {
+          const piece = document.createElement('span'); piece.className = 'confetti';
+          piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          piece.style.left = Math.random() * 100 + 'vw'; piece.style.color = colors[Math.floor(Math.random() * colors.length)];
+          piece.style.fontSize = (10 + Math.random() * 12) + 'px'; piece.style.animationDelay = (Math.random() * .8) + 's';
+          document.body.appendChild(piece); setTimeout(() => piece.remove(), 3600);
+        }
+      }
+      function currentConfigFromInputs() {
+        return {
+          recipient: $('recipient').value.trim() || 'Someone special',
+          sender: $('sender').value.trim() || 'Someone who cares about you',
+          letters: [1,2,3].map(i => $('letter-input-' + i).value)
+        };
+      }
+      function fillInputs() {
+        $('recipient').value = config.recipient || '';
+        $('sender').value = config.sender || '';
+        config.letters.forEach((letter, i) => $('letter-input-' + (i + 1)).value = letter);
+      }
+      function personalizeText() {
+        const recipient = (config.recipient || '').trim();
+        const sender = (config.sender || '').trim();
+        setText('recipient-greeting', recipient && recipient !== 'Someone special' ? recipient : 'one very special person');
+        setText('footer-signoff', sender && sender !== 'Someone who cares about you' ? '— from ' + sender : '');
+        document.title = 'A Little Christmas Quest ♡';
+      }
+      function saveToBrowser() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ config, unlocked })); }
+        catch (e) { /* Private browsing can block storage; the download still works. */ }
+      }
+      function loadFromBrowser() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (saved && saved.config && Array.isArray(saved.config.letters) && saved.config.letters.length === 3) {
+            config = { recipient: saved.config.recipient || DEFAULT_CONFIG.recipient, sender: saved.config.sender || DEFAULT_CONFIG.sender, letters: saved.config.letters };
+            if (Array.isArray(saved.unlocked) && saved.unlocked.length === 3) unlocked = saved.unlocked.map(Boolean);
+          }
+        } catch (e) { /* Ignore invalid saved data. */ }
+      }
+      function updateProgress() {
+        const count = unlocked.filter(Boolean).length;
+        $('progress-fill').style.width = (count / 3 * 100) + '%';
+        setText('progress-label', count + ' of 3 unlocked');
+        for (let i = 1; i <= 3; i++) {
+          const card = $('level-card-' + i);
+          card.classList.toggle('done', unlocked[i - 1]);
+          card.classList.toggle('available', i === 1 || unlocked[i - 2]);
+          setText('level-status-' + i, unlocked[i - 1] ? '✓ Complete' : (i === 1 || unlocked[i - 2] ? '● Ready to play' : '🔒 Locked'));
+          const letter = $('letter-card-' + i);
+          letter.classList.toggle('locked', !unlocked[i - 1]);
+          $('letter-lock-' + i).textContent = unlocked[i - 1] ? '✦ Unlocked — open your letter' : '🔒 Win Level 0' + i;
+          $('letter-body-' + i).textContent = config.letters[i - 1] || '';
+          if (unlocked[i - 1]) {
+            $('letter-body-' + i).style.display = letter.classList.contains('open') ? 'block' : 'none';
+            if (!letter.querySelector('.letter-open')) {
+              const button = document.createElement('button'); button.className = 'letter-open'; button.textContent = 'Read letter ↓'; button.type = 'button';
+              button.addEventListener('click', () => { letter.classList.toggle('open'); button.textContent = letter.classList.contains('open') ? 'Fold letter ↑' : 'Read letter ↓'; $('letter-body-' + i).style.display = letter.classList.contains('open') ? 'block' : 'none'; });
+              letter.querySelector('.letter-top').appendChild(button);
+            }
+          } else {
+            letter.classList.remove('open');
+            $('letter-body-' + i).style.display = 'none';
+            const openButton = letter.querySelector('.letter-open'); if (openButton) openButton.remove();
+          }
+        }
+        if (count === 3) { setText('progress-label', 'All letters unlocked ♡'); }
+      }
+      function setLevel(level) {
+        currentLevel = level;
+        if (level > 1 && !unlocked[level - 2]) { showToast('Finish the previous level first!'); return; }
+        const titles = [
+          ['Mission 01 — The Great Christmas Wish Hunt', 'Tap five golden stars to make the first letter appear.', 'LEVEL 01 / 03'],
+          ['Mission 02 — The Memory Ornament Match', 'Turn over the ornaments and reunite all four matching pairs.', 'LEVEL 02 / 03'],
+          ['Mission 03 — The Winter Club Challenge', 'The Horimiya winter club needs your help. Answer all three questions!', 'LEVEL 03 / 03']
+        ];
+        setText('game-title', titles[level - 1][0]); setText('game-subtitle', titles[level - 1][1]); setText('game-tag', titles[level - 1][2]);
+        if (level === 1) renderStars(); else if (level === 2) renderMemory(); else renderQuiz();
+      }
+      function winLevel(level) {
+        if (unlocked[level - 1]) return;
+        unlocked[level - 1] = true; gameComplete = true; updateProgress(); saveToBrowser(); confetti();
+        setText('game-message', 'You did it! Letter ' + level + ' is now waiting under the tree. ♡');
+        showToast('Letter ' + level + ' unlocked! A little something is waiting for you.');
+        if (level < 3) {
+          const next = document.createElement('button'); next.className = 'btn btn-dark'; next.textContent = 'Continue to Level 0' + (level + 1) + ' →'; next.type = 'button';
+          next.addEventListener('click', () => { setLevel(level + 1); $('game-panel').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+          $('game-actions').appendChild(next);
+        } else {
+          const done = document.createElement('div'); done.style.cssText = 'color:#315f4b;font-weight:800;text-align:center;width:100%;padding:9px'; done.textContent = 'You completed every mission! All three letters are yours. ♡'; $('game-actions').appendChild(done);
+        }
+      }
+      function renderStars() {
+        $('game-stage').innerHTML = '<div class="star-grid" id="star-grid" aria-label="Golden stars to collect"></div><div class="counter" id="star-counter">Stars found: 0 / 5</div><div class="game-message" id="game-message" aria-live="polite">A little starlight is waiting. Tap any five stars!</div>';
+        $('game-actions').innerHTML = '<button class="btn btn-light" id="reset-game" type="button">Start over</button>';
+        $('reset-game').addEventListener('click', renderStars);
+        starsFound = 0;
+        const grid = $('star-grid');
+        for (let i = 0; i < 8; i++) {
+          const btn = document.createElement('button'); btn.className = 'star-tile'; btn.type = 'button'; btn.textContent = ['✦','✧','☆','✦','✧','☆','✦','✧'][i]; btn.setAttribute('aria-label', 'Find a golden star');
+          btn.addEventListener('click', () => {
+            if (btn.classList.contains('found')) return;
+            btn.classList.add('found'); btn.textContent = '✓'; btn.disabled = true; starsFound++;
+            setText('star-counter', 'Stars found: ' + starsFound + ' / 5');
+            if (starsFound < 5) setText('game-message', ['The sky is getting brighter!', 'One more little sparkle closer.', 'You’re finding them all!'][Math.min(starsFound - 1, 2)]);
+            if (starsFound >= 5) winLevel(1);
+          }); grid.appendChild(btn);
+        }
+      }
+      function renderMemory() {
+        matchedPairs = 0; firstCard = null; lockBoard = false;
+        memoryDeck = ['🎁','🎁','☕','☕','⭐','⭐','🧦','🧦'].map((symbol, index) => ({ symbol, id: index }));
+        for (let i = memoryDeck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [memoryDeck[i], memoryDeck[j]] = [memoryDeck[j], memoryDeck[i]]; }
+        $('game-stage').innerHTML = '<div class="memory-grid" id="memory-grid"></div><div class="counter" id="memory-counter">Pairs found: 0 / 4</div><div class="game-message" id="game-message" aria-live="polite">Find all four matching pairs. Take your time!</div>';
+        $('game-actions').innerHTML = '<button class="btn btn-light" id="reset-game" type="button">Shuffle cards</button>';
+        $('reset-game').addEventListener('click', renderMemory);
+        const grid = $('memory-grid');
+        memoryDeck.forEach((item, index) => {
+          const btn = document.createElement('button'); btn.className = 'memory-card'; btn.type = 'button'; btn.textContent = '❄'; btn.dataset.index = index; btn.setAttribute('aria-label', 'Hidden memory card');
+          btn.addEventListener('click', () => flipCard(btn, item)); grid.appendChild(btn);
+        });
+      }
+      function flipCard(button, item) {
+        if (lockBoard || button.classList.contains('matched') || button.classList.contains('flipped')) return;
+        button.classList.add('flipped'); button.textContent = item.symbol; button.setAttribute('aria-label', item.symbol);
+        if (!firstCard) { firstCard = { button, item }; return; }
+        if (firstCard.item.symbol === item.symbol) {
+          firstCard.button.classList.add('matched'); button.classList.add('matched'); firstCard.button.disabled = true; button.disabled = true; matchedPairs++;
+          setText('memory-counter', 'Pairs found: ' + matchedPairs + ' / 4'); firstCard = null;
+          if (matchedPairs === 4) winLevel(2); else setText('game-message', 'A match! You’re good at this. ✨');
+        } else {
+          lockBoard = true; setText('game-message', 'Not a pair — try another combination.'); const previous = firstCard.button; firstCard = null;
+          setTimeout(() => { button.classList.remove('flipped'); button.textContent = '❄'; button.setAttribute('aria-label', 'Hidden memory card'); previous.classList.remove('flipped'); previous.textContent = '❄'; previous.setAttribute('aria-label', 'Hidden memory card'); lockBoard = false; }, 750);
+        }
+      }
+      function renderQuiz() {
+        quizIndex = 0; quizCorrect = 0; showQuestion();
+        $('game-actions').innerHTML = '<button class="btn btn-light" id="restart-quiz" type="button">Restart quiz</button>';
+        $('restart-quiz').addEventListener('click', renderQuiz);
+      }
+      function showQuestion() {
+        const q = quizQuestions[quizIndex];
+        $('game-stage').innerHTML = '<div class="quiz"><div class="quiz-progress">Question ' + (quizIndex + 1) + ' of 3 · Horimiya fan check</div><div class="quiz-question"></div><div class="answers" id="answers"></div><div class="game-message" id="game-message" aria-live="polite"></div></div>';
+        $('game-stage').querySelector('.quiz-question').textContent = q.q;
+        q.a.forEach((answer, index) => {
+          const btn = document.createElement('button'); btn.className = 'answer-btn'; btn.type = 'button'; btn.textContent = answer;
+          btn.addEventListener('click', () => {
+            if ($('answers').dataset.answered) return; $('answers').dataset.answered = 'yes';
+            if (index === q.correct) { btn.classList.add('correct'); quizCorrect++; setText('game-message', q.explain); }
+            else { btn.classList.add('wrong'); $('answers').children[q.correct].classList.add('correct'); setText('game-message', 'Almost! ' + q.explain); }
+            Array.from($('answers').children).forEach(child => child.disabled = true);
+            const next = document.createElement('button'); next.className = 'btn btn-dark'; next.style.marginTop = '14px'; next.textContent = quizIndex === 2 ? 'Finish the side quest' : 'Next question →'; next.type = 'button';
+            next.addEventListener('click', () => {
+              quizIndex++;
+              if (quizIndex < quizQuestions.length) showQuestion();
+              else {
+                $('game-stage').innerHTML = '<div style="text-align:center;padding:20px"><div style="font-size:2.5rem">🌸</div><h3 style="font:500 2rem Georgia;color:#55405f;margin:8px 0">Side quest complete!</h3><p style="color:#6e5a75">You got ' + quizCorrect + ' out of 3. The Hori &amp; Miyamura appreciation club approves.</p><div class="game-message" id="game-message">Your last letter is ready. ♡</div></div>';
+                winLevel(3);
+              }
+            }); $('answers').appendChild(next);
+          }); $('answers').appendChild(btn);
+        });
+      }
+      function replayAll() {
+        unlocked = [false, false, false]; gameComplete = false; currentLevel = 1; saveToBrowser(); updateProgress(); setLevel(1);
+        document.querySelectorAll('.letter-card').forEach(card => card.classList.remove('open'));
+        document.querySelectorAll('.letter-open').forEach(button => button.remove());
+        $('game-panel').scrollIntoView({ behavior: 'smooth', block: 'center' }); showToast('Fresh start! Good luck with the quest.');
+      }
+      function downloadPersonalized() {
+        config = currentConfigFromInputs(); saveToBrowser(); personalizeText(); updateProgress();
+        const clone = document.documentElement.cloneNode(true);
+        const configTag = clone.querySelector('#site-config');
+        const safeConfig = JSON.stringify(config).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+        configTag.textContent = 'window.SITE_CONFIG = ' + safeConfig + ';';
+        // Make the shared file begin as a fresh quest, even if the creator already played it.
+        clone.querySelector('#progress-fill').style.width = '0%';
+        clone.querySelector('#progress-label').textContent = '0 of 3 unlocked';
+        for (let i = 1; i <= 3; i++) {
+          const card = clone.querySelector('#level-card-' + i);
+          card.classList.remove('done'); card.classList.toggle('available', i === 1);
+          clone.querySelector('#level-status-' + i).textContent = i === 1 ? '● Ready to play' : '🔒 Locked';
+          const letter = clone.querySelector('#letter-card-' + i);
+          letter.classList.remove('open'); letter.classList.add('locked');
+          const openButton = letter.querySelector('.letter-open'); if (openButton) openButton.remove();
+          const body = clone.querySelector('#letter-body-' + i); body.style.display = 'none';
+          clone.querySelector('#letter-lock-' + i).textContent = '🔒 Win Level 0' + i;
+        }
+        // Remove saved progress from the downloaded copy: the recipient gets the full quest.
+        const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob); const a = document.createElement('a');
+        a.href = url; a.download = 'A-Little-Christmas-Quest.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        $('creator-status').textContent = 'Your personalized website has been downloaded. Send the .html file to her — she can open it in a browser.';
+        showToast('Personalized website downloaded! ♡');
+      }
+      function resetSettings() {
+        config = JSON.parse(JSON.stringify(DEFAULT_CONFIG)); fillInputs(); personalizeText(); updateProgress(); saveToBrowser();
+        $('creator-status').textContent = 'Sample letters restored.';
+      }
+
+      function showGateError(message) { $('gate-error').textContent = message; }
+      $('gate-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const button = $('gate-submit');
+        const password = $('gate-password').value;
+        button.disabled = true; button.textContent = 'Checking...'; showGateError('');
+        try {
+          const response = await fetch(SUPABASE_URL + '/functions/v1/unlock-quest', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY },
+            body: JSON.stringify({ password })
+          });
+          const result = await response.json();
+          if (!response.ok || !result.ok || !Array.isArray(result.letters) || result.letters.length !== 3) {
+            showGateError(result.message || 'That password did not work. Please try again.');
+            return;
+          }
+          config.letters = result.letters;
+          try { sessionStorage.setItem('questLetters', JSON.stringify(result.letters)); } catch (_) {}
+          $('quest-gate').remove(); document.body.classList.remove('gated');
+          fillInputs(); personalizeText(); updateProgress(); setLevel(1);
+        } catch (_) {
+          showGateError('Could not connect. Please check your internet and try again.');
+        } finally {
+          button.disabled = false; button.textContent = 'Unlock my quest ♡';
+        }
+      });
+      // Do not restore messages from persistent browser storage before password verification.
+      unlocked = [false, false, false];
+      personalizeText(); updateProgress(); setLevel(1);
+      $('save-settings').addEventListener('click', () => { config = currentConfigFromInputs(); personalizeText(); updateProgress(); saveToBrowser(); $('creator-status').textContent = 'Saved in this browser. Download the personalized site when you are ready to share it.'; showToast('Your letters are saved. ♡'); });
+      $('download-site').addEventListener('click', downloadPersonalized);
+      $('reset-settings').addEventListener('click', resetSettings);
+      $('replay-all').addEventListener('click', replayAll);
+      $('easter-egg').addEventListener('click', () => showToast('Secret unlocked: you found the little cherry blossom. Hori & Miyamura would be proud. 🌸'));
+    })();
+  </script>
+
+
+</body></html>
