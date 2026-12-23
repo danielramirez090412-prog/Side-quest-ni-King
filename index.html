@@ -238,6 +238,21 @@
     .character-card:nth-child(7) .character-art{background:linear-gradient(145deg,#e7ddf4,#f8f0ff);}
     .character-card:nth-child(8) .character-art{background:linear-gradient(145deg,#f4dfd1,#fff3e9);}
     @media(max-width:760px){.character-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.character-art{height:125px;}}
+  
+    /* Enhanced liquid-glass Christmas theme */
+    body { background: radial-gradient(ellipse at 12% 18%,rgba(213,232,255,.72),transparent 34%),radial-gradient(ellipse at 88% 35%,rgba(255,218,229,.68),transparent 32%),linear-gradient(135deg,#e9f0ed 0%,#f8edf0 48%,#e9eaf5 100%);background-attachment:fixed; }
+    .ribbon { background:linear-gradient(110deg,rgba(139,54,76,.88),rgba(170,91,112,.78));backdrop-filter:blur(18px); }
+    .section-heading p { color:#5f6e70; }
+    .progress-wrap,.level-card,.game-panel,.letter-card,.horimiya-box,details,.character-card {background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(255,255,255,.24));border:1px solid rgba(255,255,255,.82);backdrop-filter:blur(24px) saturate(175%);-webkit-backdrop-filter:blur(24px) saturate(175%);box-shadow:0 18px 55px rgba(42,57,67,.13),inset 0 1px 1px rgba(255,255,255,.95);}
+    .level-card:before,.game-panel:before,.letter-card:before,.progress-wrap:before {content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.98),transparent);pointer-events:none;}
+    .level-card,.game-panel,.letter-card,.progress-wrap {position:relative;overflow:hidden;}
+    .level-card.available:hover,.letter-card:hover,.character-card:hover {transform:translateY(-5px);box-shadow:0 24px 60px rgba(42,57,67,.19),inset 0 1px 1px white;}
+    .game-stage {background:linear-gradient(135deg,rgba(255,255,255,.56),rgba(235,242,247,.36));border:1px solid rgba(255,255,255,.88);box-shadow:inset 0 1px 0 white;backdrop-filter:blur(18px);}
+    .star-tile,.memory-card,.answer-btn,.btn-ghost,.top-link {border:1px solid rgba(255,255,255,.88);background:rgba(255,255,255,.48);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 22px rgba(47,64,77,.10),inset 0 1px 0 rgba(255,255,255,.95);}
+    .btn-primary,.btn-dark,.btn-light {border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 26px rgba(35,54,63,.16),inset 0 1px 0 rgba(255,255,255,.35);}
+    .hero {background-blend-mode:normal,normal,normal;}
+    @media(max-width:760px){body{background-attachment:scroll;}}
+
   </style>
 </head>
 <body class="gated">
@@ -277,8 +292,8 @@
     <section class="section" id="quest">
       <div class="section-heading">
         <div class="eyebrow">Your little adventure</div>
-        <h2>Three levels. Three letters.</h2>
-        <p>Win each mini-game to reveal the next letter. No rush — this is supposed to be fun.</p>
+        <h2>Three little missions. Three secret letters.</h2>
+        <p>Follow the winter clues, collect tiny wishes, and unlock a letter after every mission.</p>
       </div>
       <div class="progress-wrap">
         <div class="progress-top"><span>Christmas quest progress</span><span id="progress-label">0 of 3 unlocked</span></div>
@@ -286,17 +301,17 @@
       </div>
 
       <div class="level-grid">
-        <article class="level-card available" id="level-card-1"><div class="level-number">Level 01</div><div class="level-icon">🌟</div><h3>Catch the Starlight</h3><p>Find five golden stars hiding in the winter sky.</p><span class="level-status" id="level-status-1">● Ready to play</span></article>
-        <article class="level-card" id="level-card-2"><div class="level-number">Level 02</div><div class="level-icon">🎁</div><h3>Christmas Pairs</h3><p>Match the cozy little holiday symbols.</p><span class="level-status" id="level-status-2">🔒 Locked</span></article>
-        <article class="level-card" id="level-card-3"><div class="level-number">Level 03</div><div class="level-icon">🌸</div><h3>Horimiya Side Quest</h3><p>A tiny Hori &amp; Miyamura trivia round.</p><span class="level-status" id="level-status-3">🔒 Locked</span></article>
+        <article class="level-card available" id="level-card-1"><div class="level-number">Level 01</div><div class="level-icon">🌟</div><h3>The Great Christmas Wish Hunt</h3><p>Search the snowy sky for five hidden wishes. Every sparkle brings you closer.</p><span class="level-status" id="level-status-1">● Ready to play</span></article>
+        <article class="level-card" id="level-card-2"><div class="level-number">Level 02</div><div class="level-icon">🎁</div><h3>The Memory Ornament Match</h3><p>Pair up the keepsakes hidden inside the wrapping paper.</p><span class="level-status" id="level-status-2">🔒 Locked</span></article>
+        <article class="level-card" id="level-card-3"><div class="level-number">Level 03</div><div class="level-icon">🌸</div><h3>The Winter Club Challenge</h3><p>Help the Horimiya friends finish their winter celebration quiz.</p><span class="level-status" id="level-status-3">🔒 Locked</span></article>
       </div>
 
       <div class="game-panel" style="margin-top:24px" id="game-panel">
         <div class="game-head">
-          <div><h3 id="game-title">Level 01 — Catch the Starlight</h3><p id="game-subtitle">Tap five golden stars to make the first letter appear.</p></div>
+          <div><h3 id="game-title">Mission 01 — The Great Christmas Wish Hunt</h3><p id="game-subtitle">Find five hidden wishes in the snowy sky to reveal your first letter.</p></div>
           <span class="game-tag" id="game-tag">LEVEL 01 / 03</span>
         </div>
-        <div class="game-stage" id="game-stage"><div class="star-grid" id="star-grid" aria-label="Golden stars to collect"><button class="star-tile" type="button" aria-label="Find a golden star">✦</button><button class="star-tile" type="button" aria-label="Find a golden star">✧</button><button class="star-tile" type="button" aria-label="Find a golden star">☆</button><button class="star-tile" type="button" aria-label="Find a golden star">✦</button><button class="star-tile" type="button" aria-label="Find a golden star">✧</button><button class="star-tile" type="button" aria-label="Find a golden star">☆</button><button class="star-tile" type="button" aria-label="Find a golden star">✦</button><button class="star-tile" type="button" aria-label="Find a golden star">✧</button></div><div class="counter" id="star-counter">Stars found: 0 / 5</div><div class="game-message" id="game-message" aria-live="polite">A little starlight is waiting. Tap any five stars!</div></div>
+        <div class="game-stage" id="game-stage"><div class="star-grid" id="star-grid" aria-label="Golden stars to collect"><button class="star-tile" type="button" aria-label="Find a golden star">✦</button><button class="star-tile" type="button" aria-label="Find a golden star">✧</button><button class="star-tile" type="button" aria-label="Find a golden star">☆</button><button class="star-tile" type="button" aria-label="Find a golden star">✦</button><button class="star-tile" type="button" aria-label="Find a golden star">✧</button><button class="star-tile" type="button" aria-label="Find a golden star">☆</button><button class="star-tile" type="button" aria-label="Find a golden star">✦</button><button class="star-tile" type="button" aria-label="Find a golden star">✧</button></div><div class="counter" id="star-counter">Wishes found: 0 / 5</div><div class="game-message" id="game-message" aria-live="polite">Five little wishes are scattered here. Find them all!</div></div>
         <div class="game-actions" id="game-actions"><button class="btn btn-light" id="reset-game" type="button">Start over</button></div>
       </div>
 
@@ -457,9 +472,9 @@
         currentLevel = level;
         if (level > 1 && !unlocked[level - 2]) { showToast('Finish the previous level first!'); return; }
         const titles = [
-          ['Level 01 — Catch the Starlight', 'Tap five golden stars to make the first letter appear.', 'LEVEL 01 / 03'],
-          ['Level 02 — Christmas Pairs', 'Flip the cards and find all three matching pairs.', 'LEVEL 02 / 03'],
-          ['Level 03 — Horimiya Side Quest', 'Three quick questions for a Horimiya fan. You’ve got this!', 'LEVEL 03 / 03']
+          ['Mission 01 — The Great Christmas Wish Hunt', 'Tap five golden stars to make the first letter appear.', 'LEVEL 01 / 03'],
+          ['Mission 02 — The Memory Ornament Match', 'Turn over the ornaments and reunite all four matching pairs.', 'LEVEL 02 / 03'],
+          ['Mission 03 — The Winter Club Challenge', 'The Horimiya winter club needs your help. Answer all three questions!', 'LEVEL 03 / 03']
         ];
         setText('game-title', titles[level - 1][0]); setText('game-subtitle', titles[level - 1][1]); setText('game-tag', titles[level - 1][2]);
         if (level === 1) renderStars(); else if (level === 2) renderMemory(); else renderQuiz();
@@ -474,7 +489,7 @@
           next.addEventListener('click', () => { setLevel(level + 1); $('game-panel').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
           $('game-actions').appendChild(next);
         } else {
-          const done = document.createElement('div'); done.style.cssText = 'color:#315f4b;font-weight:800;text-align:center;width:100%;padding:9px'; done.textContent = 'Quest complete! All three letters are yours. ♡'; $('game-actions').appendChild(done);
+          const done = document.createElement('div'); done.style.cssText = 'color:#315f4b;font-weight:800;text-align:center;width:100%;padding:9px'; done.textContent = 'You completed every mission! All three letters are yours. ♡'; $('game-actions').appendChild(done);
         }
       }
       function renderStars() {
@@ -496,9 +511,9 @@
       }
       function renderMemory() {
         matchedPairs = 0; firstCard = null; lockBoard = false;
-        memoryDeck = ['🎁','🎁','☕','☕','⭐','⭐'].map((symbol, index) => ({ symbol, id: index }));
+        memoryDeck = ['🎁','🎁','☕','☕','⭐','⭐','🧦','🧦'].map((symbol, index) => ({ symbol, id: index }));
         for (let i = memoryDeck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [memoryDeck[i], memoryDeck[j]] = [memoryDeck[j], memoryDeck[i]]; }
-        $('game-stage').innerHTML = '<div class="memory-grid" id="memory-grid"></div><div class="counter" id="memory-counter">Pairs found: 0 / 3</div><div class="game-message" id="game-message" aria-live="polite">Find the matching pairs. Take your time!</div>';
+        $('game-stage').innerHTML = '<div class="memory-grid" id="memory-grid"></div><div class="counter" id="memory-counter">Pairs found: 0 / 4</div><div class="game-message" id="game-message" aria-live="polite">Find all four matching pairs. Take your time!</div>';
         $('game-actions').innerHTML = '<button class="btn btn-light" id="reset-game" type="button">Shuffle cards</button>';
         $('reset-game').addEventListener('click', renderMemory);
         const grid = $('memory-grid');
@@ -513,8 +528,8 @@
         if (!firstCard) { firstCard = { button, item }; return; }
         if (firstCard.item.symbol === item.symbol) {
           firstCard.button.classList.add('matched'); button.classList.add('matched'); firstCard.button.disabled = true; button.disabled = true; matchedPairs++;
-          setText('memory-counter', 'Pairs found: ' + matchedPairs + ' / 3'); firstCard = null;
-          if (matchedPairs === 3) winLevel(2); else setText('game-message', 'A match! You’re good at this. ✨');
+          setText('memory-counter', 'Pairs found: ' + matchedPairs + ' / 4'); firstCard = null;
+          if (matchedPairs === 4) winLevel(2); else setText('game-message', 'A match! You’re good at this. ✨');
         } else {
           lockBoard = true; setText('game-message', 'Not a pair — try another combination.'); const previous = firstCard.button; firstCard = null;
           setTimeout(() => { button.classList.remove('flipped'); button.textContent = '❄'; button.setAttribute('aria-label', 'Hidden memory card'); previous.classList.remove('flipped'); previous.textContent = '❄'; previous.setAttribute('aria-label', 'Hidden memory card'); lockBoard = false; }, 750);
