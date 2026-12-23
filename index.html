@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#14372f" />
-  <meta name="description" content="A little Christmas quest made with love. Play, unlock letters, and keep a little holiday memory." />
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14372f">
+  <meta name="description" content="A little Christmas quest made with love. Play, unlock letters, and keep a little holiday memory.">
   <title>A Little Christmas Quest ♡</title>
   <style>
     :root {
@@ -199,15 +198,7 @@
   </style>
 </head>
 <body>
-  <script id="site-config">window.SITE_CONFIG = {
-    recipient: "Someone special",
-    sender: "Someone who cares about you",
-    letters: [
-      "Hi, my favorite person.\n\nMerry Christmas! I made this little quest because you deserve something more personal than a simple greeting. I hope it makes you smile.\n\n[Write your first letter here.]\n\n— [Your name]",
-      "Hey, you.\n\nHere is another little reminder that you make ordinary days feel special. Thank you for the laughs, the conversations, and all the little moments worth remembering.\n\n[Write your second letter here.]\n\n— [Your name]",
-      "And here is the last letter.\n\nOut of all the things this Christmas could bring, I am most thankful for the chance to know you. I hope the next days are kind to you, and I hope you never forget how appreciated you are.\n\n[Write your final letter here.]\n\n— [Your name]"
-    ]
-  };</script>
+  <script id="site-config">window.SITE_CONFIG = {"recipient":"KAITLIN🤗💝","sender":"King 👑","letters":["\nHello po my dear Kaitlin 🤗. MERRY CHRISTMAS!! I know this is our first Christmas together, I know right it's very crazy! And I hope we get to do this again every year. This might be just be the best Christmas I've ever had, and I'm very thankful about it. I wouldn't be this happy without you my baby, I love you very mouchhh\n\n— Daniel the great👑👑","Yeah, yeah, I made the website with some AI ok! (Please don't bash) I accidentally had this idea like a day before Christmas soooo....yeah. Hanep ang ang saya-saya ko talaga so much dahil I finally get to spend Christmas with my one and only Kaitlin! This is so exciting, I hope you're excited as well!!!\n\n— Kingzeyyy","Kaitlin you're a very wonderful person, and I hope you know that! And you will always be wonderful in my eyes, you're like the center of my whole Galaxy. \nI really wish that we can have very very wonderful 2027 with full of wonderful adventures, experience and events! I'm very excited for this year, and I know you are too! So let's make this year the best year we've ever spent together\n\n— No.1 Danny!"]};</script>
 
   <header class="hero" id="top">
     <div class="topbar">
@@ -217,7 +208,7 @@
     <span class="floating-star star-a">✦</span><span class="floating-star star-b">✧</span><span class="floating-star star-c">✦</span>
     <div class="hero-inner">
       <div class="eyebrow">A Christmas surprise, just for you</div>
-      <h1 id="hero-title">A Little<br/>Christmas Quest</h1>
+      <h1 id="hero-title">A Little<br>Christmas Quest</h1>
       <p class="hero-copy">A few tiny games, a little holiday magic, and some letters waiting to be found. Take your time — this little corner of Christmas is yours.</p>
       <div class="hero-actions">
         <button class="btn btn-primary" onclick="document.getElementById('quest').scrollIntoView({behavior:'smooth'})">Start the little quest <span aria-hidden="true">→</span></button>
@@ -226,7 +217,7 @@
       <div class="hero-note">“The best gifts are the ones with a little thought tucked inside.”</div>
     </div>
   </header>
-  <div class="ribbon">❄︎ &nbsp; Made for <span id="recipient-greeting">one very special person</span> &nbsp; ❄︎</div>
+  <div class="ribbon">❄︎ &nbsp; Made for <span id="recipient-greeting">KAITLIN🤗💝</span> &nbsp; ❄︎</div>
 
   <main>
     <section class="section" id="quest">
@@ -237,7 +228,7 @@
       </div>
       <div class="progress-wrap">
         <div class="progress-top"><span>Christmas quest progress</span><span id="progress-label">0 of 3 unlocked</span></div>
-        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width: 0%;"></div></div>
       </div>
 
       <div class="level-grid">
@@ -251,22 +242,24 @@
           <div><h3 id="game-title">Level 01 — Catch the Starlight</h3><p id="game-subtitle">Tap five golden stars to make the first letter appear.</p></div>
           <span class="game-tag" id="game-tag">LEVEL 01 / 03</span>
         </div>
-        <div class="game-stage" id="game-stage">
-          <div class="star-grid" id="star-grid" aria-label="Golden stars to collect"></div>
-          <div class="counter" id="star-counter">Stars found: 0 / 5</div>
-          <div class="game-message" id="game-message" aria-live="polite">A little starlight is waiting. Tap any five stars!</div>
-        </div>
-        <div class="game-actions" id="game-actions">
-          <button class="btn btn-light" id="reset-game" type="button">Start over</button>
-        </div>
+        <div class="game-stage" id="game-stage"><div class="star-grid" id="star-grid" aria-label="Golden stars to collect"><button class="star-tile" type="button" aria-label="Find a golden star">✦</button><button class="star-tile" type="button" aria-label="Find a golden star">✧</button><button class="star-tile" type="button" aria-label="Find a golden star">☆</button><button class="star-tile" type="button" aria-label="Find a golden star">✦</button><button class="star-tile" type="button" aria-label="Find a golden star">✧</button><button class="star-tile" type="button" aria-label="Find a golden star">☆</button><button class="star-tile" type="button" aria-label="Find a golden star">✦</button><button class="star-tile" type="button" aria-label="Find a golden star">✧</button></div><div class="counter" id="star-counter">Stars found: 0 / 5</div><div class="game-message" id="game-message" aria-live="polite">A little starlight is waiting. Tap any five stars!</div></div>
+        <div class="game-actions" id="game-actions"><button class="btn btn-light" id="reset-game" type="button">Start over</button></div>
       </div>
 
       <div class="unlock-area" id="letters">
         <h3 class="unlock-title">Letters under the tree</h3>
         <div class="letters" id="letter-list">
-          <article class="letter-card locked" id="letter-card-1"><div class="letter-top"><h4>Letter No. 1 — A little hello</h4><span class="letter-lock" id="letter-lock-1">🔒 Win Level 01</span></div><div class="letter-body" id="letter-body-1"></div></article>
-          <article class="letter-card locked" id="letter-card-2"><div class="letter-top"><h4>Letter No. 2 — The little things</h4><span class="letter-lock" id="letter-lock-2">🔒 Win Level 02</span></div><div class="letter-body" id="letter-body-2"></div></article>
-          <article class="letter-card locked" id="letter-card-3"><div class="letter-top"><h4>Letter No. 3 — One last note</h4><span class="letter-lock" id="letter-lock-3">🔒 Win Level 03</span></div><div class="letter-body" id="letter-body-3"></div></article>
+          <article class="letter-card locked" id="letter-card-1"><div class="letter-top"><h4>Letter No. 1 — A little hello</h4><span class="letter-lock" id="letter-lock-1">🔒 Win Level 01</span></div><div class="letter-body" id="letter-body-1" style="display: none;">
+Hello po my dear Kaitlin 🤗. MERRY CHRISTMAS!! I know this is our first Christmas together, I know right it's very crazy! And I hope we get to do this again every year. This might be just be the best Christmas I've ever had, and I'm very thankful about it. I wouldn't be this happy without you my baby, I love you very mouchhh
+
+— Daniel the great👑👑</div></article>
+          <article class="letter-card locked" id="letter-card-2"><div class="letter-top"><h4>Letter No. 2 — The little things</h4><span class="letter-lock" id="letter-lock-2">🔒 Win Level 02</span></div><div class="letter-body" id="letter-body-2" style="display: none;">Yeah, yeah, I made the website with some AI ok! (Please don't bash) I accidentally had this idea like a day before Christmas soooo....yeah. Hanep ang ang saya-saya ko talaga so much dahil I finally get to spend Christmas with my one and only Kaitlin! This is so exciting, I hope you're excited as well!!!
+
+— Kingzeyyy</div></article>
+          <article class="letter-card locked" id="letter-card-3"><div class="letter-top"><h4>Letter No. 3 — One last note</h4><span class="letter-lock" id="letter-lock-3">🔒 Win Level 03</span></div><div class="letter-body" id="letter-body-3" style="display: none;">Kaitlin you're a very wonderful person, and I hope you know that! And you will always be wonderful in my eyes, you're like the center of my whole Galaxy. 
+I really wish that we can have very very wonderful 2027 with full of wonderful adventures, experience and events! I'm very excited for this year, and I know you are too! So let's make this year the best year we've ever spent together
+
+— No.1 Danny!</div></article>
         </div>
       </div>
 
@@ -297,33 +290,33 @@
         <h2>Write your own letters.</h2>
         <p>Replace the sample text with your own words. Save your changes, then download the personalized website to share it.</p>
       </div>
-      <details open>
+      <details open="">
         <summary>✎ Open the letter editor</summary>
         <p class="creator-note">These fields are for your personal message. Your letters are saved in this browser and included in the downloaded copy of the site.</p>
         <div class="form-grid">
-          <div class="field"><label for="recipient">Her name or nickname</label><input id="recipient" maxlength="48" placeholder="e.g. My favorite person" /></div>
-          <div class="field"><label for="sender">Your name / sign-off</label><input id="sender" maxlength="48" placeholder="Your name" /></div>
-          <div class="field full"><label for="letter-input-1">Letter 1 — unlocked after Level 01</label><textarea id="letter-input-1" maxlength="3500"></textarea></div>
+          <div class="field"><label for="recipient">Her name or nickname</label><input id="recipient" maxlength="48" placeholder="e.g. My favorite person"></div>
+          <div class="field"><label for="sender">Your name / sign-off</label><input id="sender" maxlength="48" placeholder="Your name"></div>
+          <div class="field full"><label for="letter-input-1">Letter 1 — unlocked after Level 01</label><textarea id="letter-input-1" maxlength="3500" style="height: 204px;"></textarea></div>
           <div class="field full"><label for="letter-input-2">Letter 2 — unlocked after Level 02</label><textarea id="letter-input-2" maxlength="3500"></textarea></div>
-          <div class="field full"><label for="letter-input-3">Letter 3 — unlocked after Level 03</label><textarea id="letter-input-3" maxlength="3500"></textarea></div>
+          <div class="field full"><label for="letter-input-3">Letter 3 — unlocked after Level 03</label><textarea id="letter-input-3" maxlength="3500" style="height: 100px;"></textarea></div>
         </div>
         <div class="creator-actions">
           <button class="btn btn-dark" id="save-settings" type="button">Save my letters</button>
           <button class="btn btn-primary" id="download-site" type="button">Download personalized website</button>
           <button class="btn btn-light" id="reset-settings" type="button">Restore sample letters</button>
         </div>
-        <div class="creator-status" id="creator-status" aria-live="polite"></div>
+        <div class="creator-status" id="creator-status" aria-live="polite">Saved in this browser. Download the personalized site when you are ready to share it.</div>
       </details>
     </div>
   </section>
 
   <footer>
     <div class="footer-heart">♡</div>
-    A little Christmas quest, made with care. <span id="footer-signoff"></span>
+    A little Christmas quest, made with care. <span id="footer-signoff">— from King 👑</span>
     <span class="credit">Real Christmas photos by <a href="https://unsplash.com/photos/a-decorated-christmas-tree-in-a-cozy-room-VM4q08B5Uwo" target="_blank" rel="noopener">Nguyen Mazic</a> and <a href="https://unsplash.com/photos/a-close-up-of-a-christmas-tree-with-lights-V2by0StpUys" target="_blank" rel="noopener">Yuliia Huzenko</a> on Unsplash. Photos load from Unsplash, so an internet connection is needed to display them.</span>
     <span class="credit">Horimiya is referenced with original text only; no official anime artwork is used.</span>
   </footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Your letters are saved. ♡</div>
 
   <script>
     (() => {
@@ -567,5 +560,6 @@
       $('easter-egg').addEventListener('click', () => showToast('Secret unlocked: you found the little cherry blossom. Hori & Miyamura would be proud. 🌸'));
     })();
   </script>
-</body>
-</html>
+
+
+</body></html>
