@@ -326,7 +326,28 @@
     @media(max-width:420px){.hero{min-height:620px}.hero-inner{margin-top:75px}.hero-note{font-size:.9rem}.topbar{padding:9px 10px}.game-panel{border-radius:25px}.letter-card{padding:18px}}
     @media(prefers-reduced-motion:reduce){body:before{animation:none}}
 
-  </style>
+  
+    /* LIGHTWEIGHT HORIMIYA ART + PERFORMANCE TUNING */
+    .horimiya-feature-art{max-width:520px;margin:0 auto 22px;padding:9px;border-radius:22px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.82);box-shadow:0 8px 22px rgba(46,37,63,.09)}
+    .horimiya-feature-art img{display:block;width:100%;height:230px;object-fit:cover;object-position:center 35%;border-radius:15px}
+    .horimiya-feature-art figcaption{text-align:center;padding:9px 4px 2px;color:#75617f;font-size:.82rem}
+    /* Keep the glass look, but avoid costly continuous blur/paint work on phones. */
+    body{background-attachment:scroll}
+    body:before{animation:none;opacity:.18}
+    .topbar,.character-card,.horimiya-box,.glass-card,.quest-card,.letter-card{backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+    .character-card{transition:transform .16s ease,box-shadow .16s ease}
+    .character-card:hover{transform:translateY(-2px)}
+    @media(max-width:760px){
+      body{background-attachment:scroll}
+      .topbar,.character-card,.horimiya-box,.glass-card,.quest-card,.letter-card{backdrop-filter:none;-webkit-backdrop-filter:none}
+      .character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .character-art{height:112px}
+      .horimiya-feature-art img{height:190px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    }
+</style>
 </head>
 <body class="gated">
   <div id="quest-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -403,6 +424,10 @@
       </div>
       <section class="horimiya-gallery" aria-label="Horimiya character gallery">
         <div class="horimiya-gallery-head"><h3>♡ The Horimiya friends ♡</h3><p>A tiny pastel corner for the whole gang.</p></div>
+        <figure class="horimiya-feature-art">
+          <img src="https://horimiya-anime.com/assets/img/main/kv3.jpg" alt="Kyoko Hori and Izumi Miyamura from the official Horimiya key visual" loading="lazy" decoding="async" fetchpriority="low">
+          <figcaption>Kyoko Hori &amp; Izumi Miyamura · a little Horimiya moment ♡</figcaption>
+        </figure>
         <div class="character-grid">
           <article class="character-card"><div class="character-art">🎀</div><h4>Kyoko Hori</h4><p>Bright, caring &amp; determined</p></article>
           <article class="character-card"><div class="character-art">🖤</div><h4>Izumi Miyamura</h4><p>Quiet, kind &amp; thoughtful</p></article>
@@ -434,7 +459,7 @@
     <div class="footer-heart">♡</div>
     A little Christmas quest, made with care. <span id="footer-signoff">— from King 👑</span>
     <span class="credit">Real Christmas photos by <a href="https://unsplash.com/photos/a-decorated-christmas-tree-in-a-cozy-room-VM4q08B5Uwo" target="_blank" rel="noopener">Nguyen Mazic</a> and <a href="https://unsplash.com/photos/a-close-up-of-a-christmas-tree-with-lights-V2by0StpUys" target="_blank" rel="noopener">Yuliia Huzenko</a> on Unsplash. Photos load from Unsplash, so an internet connection is needed to display them.</span>
-    <span class="credit">Horimiya is referenced with original text only; no official anime artwork is used.</span>
+    <span class="credit">Horimiya character artwork: official anime website. All rights belong to their respective creators.</span>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite">Your letters are saved. ♡</div>
 
