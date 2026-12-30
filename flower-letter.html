@@ -7,12 +7,32 @@
 :root{--ink:#f8f2ec;--muted:#c9c0c5}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#050608;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
 body{min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 57%,#24152a 0,#0c0b13 38%,#050608 75%)}
-#gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at center,#24152b,#050608 70%);transition:opacity 1s,visibility 1s}
-.gatebox{text-align:center;width:min(420px,100%)}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#cdb9ce}
-h1{font-weight:400;font-size:clamp(32px,7vw,48px);margin:18px 0 10px}.gatebox p{color:#bcb1bd;font:14px Arial,sans-serif;line-height:1.7}
-input{width:100%;margin-top:22px;padding:15px 18px;border:1px solid #806987;border-radius:30px;background:#ffffff0b;color:white;text-align:center;outline:none;font-size:16px;letter-spacing:.12em}
-button{cursor:pointer}.enter{margin-top:14px;padding:13px 30px;border:1px solid #c6a9ca;border-radius:30px;background:#d9c3df;color:#201321;font:12px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-#error{height:20px;color:#e9a7b5;font:12px Arial,sans-serif;margin-top:12px}
+#gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#35223b 0,#171321 43%,#08090e 78%);transition:opacity 1s,visibility 1s}
+#gate:before,#gate:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #d9b97b35;border-radius:50%;pointer-events:none}
+#gate:before{top:-145px;left:-100px;box-shadow:0 0 0 18px #d9b97b08,0 0 0 38px #d9b97b06}
+#gate:after{right:-120px;bottom:-160px;box-shadow:0 0 0 18px #d9b97b08,0 0 0 38px #d9b97b06}
+.gatebox{position:relative;text-align:center;width:min(430px,100%);padding:36px 27px 30px;border:1px solid #d8b77c55;border-radius:28px;background:linear-gradient(150deg,#ffffff12,#ffffff05);box-shadow:0 22px 90px #0008,inset 0 1px #fff2;backdrop-filter:blur(14px)}
+.gatebox:before,.gatebox:after{content:"✿";position:absolute;color:#e6b8d0;font-size:30px;opacity:.8;text-shadow:0 0 20px #efb4d866}
+.gatebox:before{top:13px;left:18px;transform:rotate(-18deg)}.gatebox:after{right:18px;bottom:10px;transform:rotate(18deg)}
+.gate-flower{width:74px;height:74px;margin:0 auto 18px;position:relative;filter:drop-shadow(0 0 13px #e9b8d855);animation:flowerfloat 4s ease-in-out infinite}
+.gate-flower i{position:absolute;width:24px;height:34px;left:25px;top:4px;border-radius:60% 60% 48% 48%;transform-origin:12px 33px;background:linear-gradient(#ffd8df,#d982aa);border:1px solid #ffe5e766}
+.gate-flower i:nth-child(2){transform:rotate(60deg)}.gate-flower i:nth-child(3){transform:rotate(120deg)}.gate-flower i:nth-child(4){transform:rotate(180deg)}.gate-flower i:nth-child(5){transform:rotate(240deg)}.gate-flower i:nth-child(6){transform:rotate(300deg)}
+.gate-flower b{position:absolute;z-index:2;width:17px;height:17px;left:29px;top:29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4b9,#dca64e 70%);box-shadow:0 0 14px #f5d58c99}
+@keyframes flowerfloat{50%{transform:translateY(-7px) rotate(5deg)}}
+.gate-kicker{font:10px Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#e6c98e}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#e2c5d8}
+h1{font-weight:400;font-size:clamp(32px,7vw,48px);margin:13px 0 7px;color:#fff2e8}
+.year{font:12px Arial,sans-serif;letter-spacing:.36em;color:#e7c88e;margin:0 0 12px}
+.gatebox p{color:#d0c1d0;font:14px Arial,sans-serif;line-height:1.7;margin:8px 0}
+.gate-divider{display:flex;align-items:center;gap:12px;margin:20px 0 4px;color:#e3c18a;font-size:12px}.gate-divider:before,.gate-divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#d9b97b88)}
+input{width:100%;margin-top:18px;padding:15px 18px;border:1px solid #c7a5ba88;border-radius:30px;background:#100d19aa;color:white;text-align:center;outline:none;font-size:16px;letter-spacing:.16em;transition:border-color .25s,box-shadow .25s}
+input:focus{border-color:#f0cf92;box-shadow:0 0 0 3px #f0cf921c,0 0 22px #d8a7c522}
+input::placeholder{color:#a99aaa;letter-spacing:.08em}
+button{cursor:pointer}.enter{margin-top:14px;padding:14px 30px;border:1px solid #f0d49b;border-radius:30px;background:linear-gradient(110deg,#f4dba8,#d8b1c8);color:#2b1b2b;font:11px Arial,sans-serif;font-weight:bold;letter-spacing:.19em;text-transform:uppercase;box-shadow:0 7px 25px #e4c28c33;transition:transform .2s,filter .2s}
+.enter:hover{transform:translateY(-2px);filter:brightness(1.08)}
+#error{height:20px;color:#ffb6c5;font:12px Arial,sans-serif;margin-top:12px}
+.gate-foot{font:10px Arial,sans-serif;letter-spacing:.17em;color:#aa9aa9;text-transform:uppercase;margin-top:16px}
+@media(max-width:480px){.gatebox{padding:32px 22px 26px}.gate-flower{width:65px;height:65px}.gate-flower i{left:21px}.gate-flower b{left:25px}}
 #scene{opacity:0;transition:opacity 1.5s;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px 12px 30px}
 #scene.show{opacity:1}.heading{text-align:center;z-index:1;margin:4px 0 -12px}.heading .eyebrow{color:#d6b7d8}.heading h2{font-size:clamp(24px,5vw,38px);font-weight:400;margin:10px 0 5px}.heading p{font:12px Arial,sans-serif;letter-spacing:.08em;color:#b9aebc}
 .bouquet{position:relative;width:min(94vw,680px);height:min(72vh,610px);min-height:420px}
@@ -43,7 +63,16 @@ svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 </style>
 </head>
 <body>
-<div id="gate"><div class="gatebox"><div class="eyebrow">A small new-year surprise</div><h1>For you, Kaitlin</h1><p>Some things are worth waiting to bloom.</p><input id="pass" type="password" placeholder="Enter the password" autocomplete="off"><button class="enter" id="unlock">Open the garden</button><div id="error"></div></div></div>
+<div id="gate"><div class="gatebox">
+<div class="gate-flower" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
+<div class="gate-kicker">A fresh page • a new beginning</div>
+<h1>Happy New Year</h1><div class="year">✧ 2027 ✧</div>
+<p>A little garden of wishes, made just for you.</p>
+<div class="gate-divider">✿ &nbsp; your secret garden &nbsp; ✿</div>
+<input id="pass" type="password" placeholder="Enter the secret password" autocomplete="off" aria-label="Password">
+<button class="enter" id="unlock">Unlock the flowers</button><div id="error" role="status"></div>
+<div class="gate-foot">May your year bloom beautifully</div>
+</div></div>
 <main id="scene">
 <header class="heading"><div class="eyebrow">A little garden made with care</div><h2>Let something lovely bloom</h2><p>ONE FLOWER HAS A MESSAGE FOR YOU</p></header>
 <div class="bouquet" aria-label="An animated bouquet of flowers">
